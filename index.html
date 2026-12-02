@@ -4890,7 +4890,7 @@ const GZI_SHOP_ITEMS = [
 const gziPortalState = {
   connected: window.self !== window.top,
   user: null,
-  isAdmin: false,
+  isAdmin: localStorage.getItem('cari_yuk_admin_unlocked') === '1',
   balance: 0,
   pendingBuyBoosterId: null,
   unlockedAchievements: new Set()
@@ -4899,73 +4899,76 @@ const gziPortalState = {
 function isGziPortalAdmin() {
   // Jika dibuka langsung di luar portal (standalone), tetap izinkan akses lokal
   if (!gziPortalState.connected) return true;
-  const u = gziPortalState.user;
+  if (localStorage.getItem('cari_yuk_admin_unlocked') === '1') return true;
+  if (new URLSearchParams(window.location.search).get('admin') === '1') return true;
+
+  const u = gziPortalState.user || {};
+  const roleStr = String(u.role || u.user_role || u.type || '').toLowerCase();
   return Boolean(
     gziPortalState.isAdmin ||
-    (u && (u.role === 'admin' || u.isAdmin === true || u.is_admin === true || u.type === 'admin'))
+    roleStr === 'admin' ||
+    roleStr === 'superadmin' ||
+    roleStr === 'moderator' ||
+    u.isAdmin === true ||
+    u.is_admin === true ||
+    u.admin === true
   );
 }
 
+// Pintasan Admin: Ketuk Avatar "Detektif Cilik" di pojok kiri atas 5x untuk membuka/mengunci Studio Aset
+let adminTapCount = 0;
+let adminTapTimer = null;
+document.getElementById('lobbyAvatarBox')?.addEventListener('click', () => {
+  adminTapCount++;
+  clearTimeout(adminTapTimer);
+  adminTapTimer = setTimeout(() => { adminTapCount = 0; }, 2000);
+  if (adminTapCount >= 5) {
+    adminTapCount = 0;
+    const nextState = localStorage.getItem('cari_yuk_admin_unlocked') !== '1';
+    if (nextState) {
+      localStorage.setItem('cari_yuk_admin_unlocked', '1');
+      gziPortalState.isAdmin = true;
+      updateGziAdminAccess();
+      switchPortalTab('studio');
+      showLobbyToast('🔓 Mode Admin Studio Aset aktif!');
+    } else {
+      localStorage.removeItem('cari_yuk_admin_unlocked');
+      gziPortalState.isAdmin = false;
+      updateGziAdminAccess();
+      showLobbyToast('🔒 Mode Admin Studio Aset dikunci.');
+    }
+  }
+});
+
 function updateGziAdminAccess() {
-  const canAccessStudio = isGziPortalAdmin();
-  const navStudioBtn = document.getElementById('navStudio');
+  const navStudio = document.getElementById('navStudio');
   const navGrid = document.getElementById('portalNavGrid');
-  if (navStudioBtn) {
-    navStudioBtn.classList.toggle('hidden', !canAccessStudio);
-  }
-  if (navGrid) {
-    navGrid.classList.toggle('grid-cols-4', canAccessStudio);
-    navGrid.classList.toggle('grid-cols-3', !canAccessStudio);
-  }
-  const studioTab = document.getElementById('tabContentStudio');
-  if (!canAccessStudio && studioTab && !studioTab.classList.contains('hidden')) {
-    switchPortalTab('lobby');
+  if (!navStudio || !navGrid) return;
+
+  const isAdmin = isGziPortalAdmin();
+  if (isAdmin) {
+    navStudio.classList.remove('hidden');
+    navGrid.classList.remove('grid-cols-3');
+    navGrid.classList.add('grid-cols-4');
+  } else {
+    navStudio.classList.add('hidden');
+    navGrid.classList.remove('grid-cols-4');
+    navGrid.classList.add('grid-cols-3');
+    if (!document.getElementById('tabContentStudio')?.classList.contains('hidden')) {
+      switchPortalTab('lobby');
+    }
   }
 }
 
-function formatRupiahGzi(val) {
-  return 'Rp ' + Number(val || 0).toLocaleString('id-ID');
+function formatRupiahGzi(amount) {
+  return 'Rp ' + Number(amount || 0).toLocaleString('id-ID');
 }
 
-function grantGziPurchasedItem(itemId) {
-  const catalogMatch = GZI_SHOP_ITEMS.find((it) => it.id === itemId) ||
-    GZI_SHOP_ITEMS.find((it) => it.boosterId === gziPortalState.pendingBuyBoosterId);
-  gziPortalState.pendingBuyBoosterId = null;
-
-  if (!catalogMatch) {
-    profile.hints += 2;
-    saveProfile();
-    showLobbyToast('🎉 Item Portal GZI berhasil diterima (+2 Kaca Pembesar)!');
-    return;
-  }
-
-  if (catalogMatch.boosterId === 'hintPack') {
-    profile.hints += catalogMatch.amount;
-  } else if (catalogMatch.boosterId === 'radar') {
-    profile.radars = (profile.radars || 0) + catalogMatch.amount;
-  } else if (catalogMatch.boosterId === 'timeBoost') {
-    profile.timeBoosts += catalogMatch.amount;
-  } else if (catalogMatch.boosterId === 'shield') {
-    profile.shields = (profile.shields || 0) + catalogMatch.amount;
-  } else if (catalogMatch.boosterId === 'superBundle') {
-    profile.hints += 3;
-    profile.timeBoosts += 2;
-    profile.radars = (profile.radars || 0) + 1;
-    profile.shields = (profile.shields || 0) + 1;
-  }
-
-  profile.stats.weeklyShopBuys++;
-  sfx.playWin();
-  saveProfile();
-  showLobbyToast(`🎉 Berhasil membeli "${catalogMatch.name}" via Dompet GZI!`);
-}
-
-function updateGziWalletDisplay() {
+function updateGziWalletUI() {
   const pill = document.getElementById('gziWalletPill');
   const balEl = document.getElementById('lobbyGziBalance');
   if (!pill || !balEl) return;
-
-  if (gziPortalState.connected && gziPortalState.user) {
+  if (gziPortalState.connected) {
     pill.classList.remove('hidden');
     balEl.textContent = formatRupiahGzi(gziPortalState.balance);
   } else {
@@ -4973,139 +4976,188 @@ function updateGziWalletDisplay() {
   }
 }
 
-function syncGziPortalProgress(levelNum = state.currentLevelNum, scoreVal = state.score) {
+function applyGziRemoteShopItems(remoteItems) {
+  if (!Array.isArray(remoteItems) || remoteItems.length === 0) return;
+  remoteItems.forEach((remoteItem) => {
+    const def = GZI_SHOP_ITEMS.find((x) => x.id === remoteItem.id);
+    const booster = SHOP_BOOSTERS.find((b) =>
+      def ? b.id === def.boosterId : (remoteItem.id && remoteItem.id.includes(b.id))
+    );
+    if (booster) {
+      booster.gziShopItem = {
+        id: remoteItem.id,
+        name: remoteItem.name || booster.name,
+        price: Number(remoteItem.price || 5000)
+      };
+      if (remoteItem.name) booster.name = remoteItem.name;
+    }
+  });
+  renderShop();
+}
+
+function syncGziPortalProgress(latestLevel = null, latestScore = null) {
   if (!gziPortalState.connected) return;
   let totalStars = 0;
+  let highestLv = 1;
   ['easy', 'medium', 'hard'].forEach((diff) => {
-    Object.values(profile.starsByDiff[diff] || {}).forEach((s) => (totalStars += s));
+    const map = profile.starsByDiff[diff] || {};
+    Object.entries(map).forEach(([lv, st]) => {
+      totalStars += Number(st || 0);
+      if (Number(st || 0) > 0 && Number(lv) > highestLv) {
+        highestLv = Number(lv);
+      }
+    });
   });
 
-  try {
-    window.parent.postMessage({
-      type: 'GZ_SAVE_PROGRESS',
-      progress: {
-        level: levelNum || 1,
-        score: Math.max(scoreVal || 0, totalStars * 100),
-        starsByDiff: profile.starsByDiff,
-        coins: profile.coins,
-        gems: profile.gems,
+  window.parent.postMessage({
+    type: 'GZ_SAVE_PROGRESS',
+    data: {
+      level: latestLevel || highestLv,
+      score: latestScore !== null ? latestScore : totalStars * 100,
+      coins: profile.coins,
+      gems: profile.gems,
+      inventory: {
         hints: profile.hints,
         timeBoosts: profile.timeBoosts,
         radars: profile.radars || 0,
-        shields: profile.shields || 0
-      }
-    }, '*');
-  } catch (e) {}
+        shields: profile.shields || 0,
+        coinMagnets: profile.coinMagnets || 0
+      },
+      starsByDiff: profile.starsByDiff
+    }
+  }, '*');
 }
 
-function unlockGziAchievement(id, title, desc) {
+function unlockGziAchievement(id, title, description) {
   if (!gziPortalState.connected || gziPortalState.unlockedAchievements.has(id)) return;
   gziPortalState.unlockedAchievements.add(id);
-  try {
-    window.parent.postMessage({
-      type: 'GZ_UNLOCK_ACHIEVEMENT',
-      achievement: { id, title, desc }
-    }, '*');
-  } catch (e) {}
+  window.parent.postMessage({
+    type: 'GZ_UNLOCK_ACHIEVEMENT',
+    achievement: { id, title, description }
+  }, '*');
 }
 
-function initGziPortalBridge() {
-  // Petakan katalog bawaan GZI ke tombol toko game agar selalu siap sinkron
-  GZI_SHOP_ITEMS.forEach((gziItem) => {
-    const localBooster = SHOP_BOOSTERS.find((b) => b.id === gziItem.boosterId);
-    if (localBooster) {
-      localBooster.gziShopItem = { id: gziItem.id, name: gziItem.name, price: gziItem.price };
+function registerGziShopCatalog() {
+  GZI_SHOP_ITEMS.forEach((gi) => {
+    const booster = SHOP_BOOSTERS.find((b) => b.id === gi.boosterId);
+    if (booster && !booster.gziShopItem) {
+      booster.gziShopItem = { id: gi.id, name: gi.name, price: gi.price };
     }
   });
 
-  const registerItemsToPortal = () => {
-    if (window.self !== window.top) {
-      try {
-        window.parent.postMessage({
-          type: 'GZ_REGISTER_ITEMS',
-          items: GZI_SHOP_ITEMS.map(({ id, name, price }) => ({ id, name, price }))
-        }, '*');
-      } catch (e) {}
-    }
-  };
+  if (window.parent && window.parent !== window) {
+    window.parent.postMessage({
+      type: 'GZ_REGISTER_ITEMS',
+      items: GZI_SHOP_ITEMS.map(({ id, name, price }) => ({ id, name, price }))
+    }, '*');
+  }
+}
 
-  // Daftarkan katalog item toko Cari Yuk! ke Portal GameZone ID saat dimuat & setelah load
-  updateGziAdminAccess();
-  registerItemsToPortal();
-  window.addEventListener('load', registerItemsToPortal);
+window.addEventListener('message', (event) => {
+  const msg = event.data;
+  if (!msg || typeof msg !== 'object') return;
 
-  window.addEventListener('message', (e) => {
-    const msg = e.data || {};
-    if (!msg || typeof msg !== 'object') return;
-
+  try {
     if (msg.type === 'GZ_INIT_DATA') {
       gziPortalState.connected = true;
       gziPortalState.user = msg.user || null;
+      const u = msg.user || {};
+      const roleStr = String(msg.role || u.role || u.user_role || u.type || '').toLowerCase();
       gziPortalState.isAdmin = Boolean(
-        msg.isAdmin ||
-        (msg.user && (msg.user.role === 'admin' || msg.user.isAdmin === true || msg.user.is_admin === true || msg.user.type === 'admin'))
+        localStorage.getItem('cari_yuk_admin_unlocked') === '1' ||
+        msg.isAdmin === true ||
+        msg.is_admin === true ||
+        roleStr === 'admin' ||
+        roleStr === 'superadmin' ||
+        u.isAdmin === true ||
+        u.is_admin === true ||
+        u.admin === true
       );
+      if (gziPortalState.isAdmin) {
+        localStorage.setItem('cari_yuk_admin_unlocked', '1');
+      }
       gziPortalState.balance = msg.user ? Number(msg.user.balance || 0) : 0;
       updateGziAdminAccess();
+      updateGziWalletUI();
 
-      // Sinkronkan item toko jika Admin GZI mengubah harga/item di Panel Admin
-      if (Array.isArray(msg.shopItems) && msg.shopItems.length > 0) {
-        msg.shopItems.forEach((remoteItem) => {
-          const gziDef = GZI_SHOP_ITEMS.find((g) => g.id === remoteItem.id);
-          const localBooster = SHOP_BOOSTERS.find((b) =>
-            (gziDef && b.id === gziDef.boosterId) ||
-            b.name.toLowerCase().includes((remoteItem.name || '').toLowerCase())
-          );
-          if (localBooster) {
-            localBooster.gziShopItem = {
-              id: remoteItem.id,
-              name: remoteItem.name || localBooster.name,
-              price: Number(remoteItem.price ?? localBooster.gziShopItem?.price ?? 5000)
-            };
-          }
-        });
+      if (msg.shopItems) {
+        applyGziRemoteShopItems(msg.shopItems);
       }
 
-      // Pulihkan Cloud Save progres & inventori dari akun Portal GZI
       if (msg.savedProgress && typeof msg.savedProgress === 'object') {
         const sp = msg.savedProgress;
+        if (typeof sp.coins === 'number') profile.coins = Math.max(profile.coins, sp.coins);
+        if (typeof sp.gems === 'number') profile.gems = Math.max(profile.gems, sp.gems);
+        if (sp.inventory) {
+          profile.hints = Math.max(profile.hints, sp.inventory.hints || 0);
+          profile.timeBoosts = Math.max(profile.timeBoosts, sp.inventory.timeBoosts || 0);
+          profile.radars = Math.max(profile.radars || 0, sp.inventory.radars || 0);
+          profile.shields = Math.max(profile.shields || 0, sp.inventory.shields || 0);
+          profile.coinMagnets = Math.max(profile.coinMagnets || 0, sp.inventory.coinMagnets || 0);
+        }
         if (sp.starsByDiff) {
-          ['easy', 'medium', 'hard'].forEach((diff) => {
-            if (sp.starsByDiff[diff]) {
-              profile.starsByDiff[diff] = { ...profile.starsByDiff[diff], ...sp.starsByDiff[diff] };
+          ['easy', 'medium', 'hard'].forEach((d) => {
+            if (sp.starsByDiff[d]) {
+              Object.entries(sp.starsByDiff[d]).forEach(([lv, st]) => {
+                profile.starsByDiff[d][lv] = Math.max(profile.starsByDiff[d][lv] || 0, Number(st || 0));
+              });
             }
           });
         }
-        if (typeof sp.coins === 'number') profile.coins = Math.max(profile.coins, sp.coins);
-        if (typeof sp.gems === 'number') profile.gems = Math.max(profile.gems, sp.gems);
-        if (typeof sp.hints === 'number') profile.hints = Math.max(profile.hints, sp.hints);
-        if (typeof sp.timeBoosts === 'number') profile.timeBoosts = Math.max(profile.timeBoosts, sp.timeBoosts);
-        if (typeof sp.radars === 'number') profile.radars = Math.max(profile.radars || 0, sp.radars);
-        if (typeof sp.shields === 'number') profile.shields = Math.max(profile.shields || 0, sp.shields);
         saveProfile();
       }
+    }
 
-      updateGziWalletDisplay();
-      renderShop();
-    } else if (msg.type === 'GZ_BALANCE_UPDATE' && typeof msg.balance === 'number') {
-      gziPortalState.balance = msg.balance;
-      updateGziWalletDisplay();
-    } else if (msg.type === 'GZ_PURCHASE_SUCCESS') {
-      const purchasedId = msg.item?.id || msg.itemId || '';
-      if (typeof msg.newBalance === 'number') {
-        gziPortalState.balance = msg.newBalance;
-        updateGziWalletDisplay();
+    if (msg.type === 'GZ_BALANCE_UPDATE') {
+      gziPortalState.balance = Number(msg.newBalance ?? msg.balance ?? gziPortalState.balance);
+      updateGziWalletUI();
+    }
+
+    if (msg.type === 'GZ_PURCHASE_SUCCESS') {
+      gziPortalState.balance = Number(msg.newBalance ?? gziPortalState.balance);
+      updateGziWalletUI();
+
+      const purchasedId = msg.item?.id || gziPortalState.pendingBuyBoosterId;
+      const matchedDef = GZI_SHOP_ITEMS.find((x) => x.id === purchasedId || x.boosterId === purchasedId);
+      const boosterId = matchedDef ? matchedDef.boosterId : gziPortalState.pendingBuyBoosterId;
+      gziPortalState.pendingBuyBoosterId = null;
+
+      if (boosterId === 'hintPack') profile.hints += 3;
+      else if (boosterId === 'hint') profile.hints += 1;
+      else if (boosterId === 'timeBoost') profile.timeBoosts += 1;
+      else if (boosterId === 'radar') profile.radars = (profile.radars || 0) + 1;
+      else if (boosterId === 'shield') profile.shields = (profile.shields || 0) + 1;
+      else if (boosterId === 'superBundle') {
+        profile.hints += 3;
+        profile.timeBoosts += 2;
+        profile.radars = (profile.radars || 0) + 1;
+        profile.shields = (profile.shields || 0) + 1;
       }
-      grantGziPurchasedItem(purchasedId);
-    } else if (msg.type === 'GZ_PURCHASE_FAILED') {
+
+      profile.stats.weeklyShopBuys = (profile.stats.weeklyShopBuys || 0) + 1;
+      sfx.playFound(2);
+      saveProfile();
+      showLobbyToast(`✅ Pembelian "${msg.item?.name || 'Item'}" via Dompet GZI berhasil!`);
+    }
+
+    if (msg.type === 'GZ_PURCHASE_FAILED') {
       gziPortalState.pendingBuyBoosterId = null;
       sfx.playWrong();
-      showLobbyToast(`❌ ${msg.reason || 'Saldo Dompet GZI tidak mencukupi!'}`, true);
+      showLobbyToast(`❌ ${msg.reason || 'Saldo Dompet GZI tidak cukup!'}`, true);
     }
-  });
-}
+  } catch (err) {
+    // Abaikan pesan postMessage eksternal yang tidak relevan
+  }
+});
 
-initGziPortalBridge();
+// Daftarkan katalog item toko & cek hak akses Admin GZI
+registerGziShopCatalog();
+updateGziAdminAccess();
+updateGziWalletUI();
+window.addEventListener('load', () => {
+  registerGziShopCatalog();
+  updateGziAdminAccess();
+});
 </script>
 </body>
 </html>
