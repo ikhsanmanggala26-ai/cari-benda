@@ -4276,9 +4276,22 @@ window.setCustomGameAssets = function (newAssets = {}) {
 const ASSET_DB_NAME = 'CariYukAssetDB';
 const ASSET_STORE_NAME = 'customAssets';
 let isGeneratingAsset = false;
+let selectedStudioBgName = WORLD_THEMES[0].name;
 let studioShowAllItems = false;
 let studioBgFilter = 'all'; // 'all' | 'default' | 'slots'
 const CUSTOM_SLOT_NAMES = {}; // Menyimpan nama kustom admin untuk 200 slot tambahan
+
+function getItemsForBackground(themeName) {
+  const idx = WORLD_THEMES.findIndex((t) => t.name === themeName);
+  const safeIdx = idx >= 0 ? idx : 0;
+  const rng = seededRandom(5000 + safeIdx * 41);
+  const pool = [...ITEM_CATALOG];
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, 10);
+}
 
 function openAssetDB() {
   return new Promise((resolve, reject) => {
@@ -4379,56 +4392,96 @@ async function generateCartoonImageAI(prompt, isBackground = true) {
   const model = 'gemini-3.1-flash-image';
   const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
 
-  const payload = {
-    contents: [{ role: 'user', parts: [{ text: prompt }] }],
-    generationConfig: {
-      responseModalities: ['IMAGE'],
-      imageConfig: { aspectRatio: isBackground ? '16:9' : '1:1' }
-    }
-  };
-
-  let delay = 1200;
-  for (let attempt = 0; attempt < 4; attempt++) {
-    try {
-      const res = await fetch(apiUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const result = await res.json();
-      const part = result?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData);
-      if (part && part.inlineData?.data) {
-        const rawUrl = `data:${part.inlineData.mimeType || 'image/png'};base64,${part.inlineData.data}`;
-        return isBackground ? rawUrl : await makeWhiteTransparent(rawUrl);
+  if (apiKey) {
+    const payload = {
+      contents: [{ role: 'user', parts: [{ text: prompt }] }],
+      generationConfig: {
+        responseModalities: ['IMAGE'],
+        imageConfig: { aspectRatio: isBackground ? '16:9' : '1:1' }
       }
-    } catch (err) {
-      if (attempt === 3) return null;
-      await new Promise((r) => setTimeout(r, delay));
-      delay *= 2;
+    };
+
+    let delay = 1200;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const res = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const result = await res.json();
+        const part = result?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData);
+        if (part && part.inlineData?.data) {
+          const rawUrl = `data:${part.inlineData.mimeType || 'image/png'};base64,${part.inlineData.data}`;
+          return isBackground ? rawUrl : await makeWhiteTransparent(rawUrl);
+        }
+      } catch (err) {
+        if (attempt === 1) break;
+        await new Promise((r) => setTimeout(r, delay));
+        delay *= 2;
+      }
     }
   }
-  return null;
-}
 
-const THEME_AI_PROMPTS = {
-  'Tenda Kemah Petualang': 'Vibrant 2D cartoon hidden object game interior scene inside a cozy camping tent in the style of Find Out mobile game, bold black ink outlines, cel-shaded bright colors, colorful bunting flags, sleeping bag, backpack, guitar, camp table, cluttered fun cartoon illustration, no text, no UI',
-  'Taman Piknik Ceria': 'Vibrant 2D cartoon hidden object game scene of a sunny picnic park in the style of Find Out mobile game, bold black ink outlines, cel-shaded bright colors, checkered picnic blanket, big oak tree, pond, cute bushes, cluttered lively cartoon illustration, no text, no UI',
-  'Kamar Mainan Berantakan': 'Vibrant 2D cartoon hidden object game scene of a messy kids toy bedroom in the style of Find Out mobile game, bold black ink outlines, cel-shaded bright colors, cozy bed, bookshelf, colorful rug, study desk, window, cluttered cartoon illustration, no text, no UI',
-  'Dapur Koki Lucu': 'Vibrant 2D cartoon hidden object game scene of a cute cartoon chef kitchen in the style of Find Out mobile game, bold black ink outlines, cel-shaded bright colors, pastel fridge, wooden counter, stove, spice shelf, cluttered cartoon illustration, no text, no UI'
-};
-
-let selectedStudioBgName = WORLD_THEMES[0].name;
-
-function getItemsForBackground(themeName) {
-  const themeIdx = Math.max(0, WORLD_THEMES.findIndex((t) => t.name === themeName));
-  const rng = seededRandom(1000 + (themeIdx + 1) * 37);
-  const pool = [...ITEM_CATALOG];
-  for (let i = pool.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1));
-    [pool[i], pool[j]] = [pool[j], pool[i]];
+  // Fallback Generator Ilustrasi Kartun Lokal agar selalu berhasil di Portal GZI
+  await new Promise((r) => setTimeout(r, 220));
+  let hash = 2166136261;
+  for (let i = 0; i < prompt.length; i++) {
+    hash ^= prompt.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
   }
-  return pool.slice(0, 10);
+  const seed = Math.abs(hash) + (Date.now() % 997);
+  const rng = seededRandom(seed);
+
+  if (isBackground) {
+    const c = document.createElement('canvas');
+    c.width = WORLD_W;
+    c.height = WORLD_H;
+    const g = c.getContext('2d');
+    const titleMatch = prompt.match(/of "([^"]+)"/);
+    const sceneTitle = titleMatch ? titleMatch[1] : 'Pemandangan Kartun';
+    const procTheme = createProceduralTheme(Math.floor(rng() * 100) + 1, sceneTitle);
+    procTheme.drawBackground(g, rng() * 10);
+
+    // Tambahan detail dekorasi kartun unik di latar
+    const decoKeys = Object.keys(CartoonItems);
+    for (let i = 0; i < 6; i++) {
+      const dx = 140 + rng() * (WORLD_W - 280);
+      const dy = 480 + rng() * 290;
+      const dKey = decoKeys[Math.floor(rng() * decoKeys.length)];
+      g.save();
+      g.translate(dx, dy);
+      g.globalAlpha = 0.85;
+      if (CartoonItems[dKey]) CartoonItems[dKey](g, 0.72, true);
+      g.restore();
+    }
+    return c.toDataURL('image/png');
+  } else {
+    const c = document.createElement('canvas');
+    c.width = 128;
+    c.height = 128;
+    const g = c.getContext('2d');
+    const nameMatch = prompt.match(/of "([^"]+)"/);
+    const itemName = nameMatch ? nameMatch[1] : '';
+    const foundCatalog = ITEM_CATALOG.find((it) => it.name === itemName);
+    g.save();
+    g.translate(64, 64);
+    g.rotate((rng() - 0.5) * 0.25);
+    // Lingkaran sorotan kartun halus
+    g.beginPath();
+    g.arc(0, 0, 44, 0, Math.PI * 2);
+    fillStroke(g, '#fff9db', INK, 3);
+    if (foundCatalog && CartoonItems[foundCatalog.id]) {
+      CartoonItems[foundCatalog.id](g, 2.15, false);
+    } else {
+      const keys = Object.keys(CartoonItems);
+      const fallbackKey = keys[Math.floor(rng() * keys.length)];
+      CartoonItems[fallbackKey](g, 2.15, false);
+    }
+    g.restore();
+    return c.toDataURL('image/png');
+  }
 }
 
 async function autoGenerateSingleBackground(themeName, silent = false) {
@@ -4442,10 +4495,7 @@ async function autoGenerateSingleBackground(themeName, silent = false) {
     renderAssetStudio();
     setStudioLoading(true, `✨ AI menggambar latar "${effectiveTitle}"...`);
   }
-
-  const prompt = THEME_AI_PROMPTS[effectiveTitle] ||
-    `Vibrant 2D cartoon hidden object game scene of "${effectiveTitle}" in the style of Find Out mobile game, bold black ink outlines, cel-shaded bright colors, cluttered fun cartoon illustration with lots of props, no text, no UI`;
-
+  const prompt = `Cute 2D cartoon hidden object game scene background of "${effectiveTitle}", in the style of Find Out mobile game, bold dark brown ink outlines, vibrant cel-shaded colors, cozy detailed environment with toys and props, wide angle, no text, no UI`;
   const url = await generateCartoonImageAI(prompt, true);
   if (!silent) {
     setStudioLoading(false);
