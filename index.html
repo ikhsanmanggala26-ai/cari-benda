@@ -200,7 +200,7 @@
   </main>
 
   <!-- BOTTOM TARGET ITEMS TRAY (ALA FIND OUT) -->
-  <footer id="gameFooter" class="hidden w-full bg-gradient-to-b from-[#3385ff] to-[#1c64d1] border-t-[3px] border-[#2b1d16] px-3 py-2.5 z-20 shrink-0 shadow-[0_-4px_12px_rgba(0,0,0,0.18)]">
+  <footer id="gameFooter" class="hidden w-full bg-gradient-to-b from-[#3385ff] to-[#1c64d1] border-t-[3px] border-[#2b1d16] px-2 sm:px-3 py-2.5 z-20 shrink-0 shadow-[0_-4px_12px_rgba(0,0,0,0.18)]">
     <div class="max-w-5xl mx-auto flex flex-col gap-2">
       <div class="flex items-center justify-between px-1">
         <span id="footerStageLabel" class="font-cartoon font-bold text-sm sm:text-base text-white tracking-wide" style="text-shadow: -1.5px -1.5px 0 #2b1d16, 1.5px -1.5px 0 #2b1d16, -1.5px 1.5px 0 #2b1d16, 1.5px 1.5px 0 #2b1d16;">Petualangan Kemah : Level 1</span>
@@ -211,8 +211,16 @@
           </span>
         </div>
       </div>
-      <div id="targetList" class="flex items-center justify-start sm:justify-center gap-2.5 overflow-x-auto no-scrollbar py-0.5 px-0.5">
-        <!-- Target cards injected dynamically -->
+      <div class="relative flex items-center gap-1.5">
+        <button id="btnTargetScrollLeft" type="button" title="Geser ke Kiri" class="hidden btn-toon toon-yellow w-8 h-14 sm:w-9 sm:h-16 rounded-2xl font-cartoon font-bold text-base sm:text-lg text-[#2b1d16] items-center justify-center shrink-0 z-10">
+          ◀
+        </button>
+        <div id="targetList" class="flex-1 flex items-center justify-start gap-2.5 overflow-x-auto no-scrollbar scroll-smooth py-0.5 px-1 cursor-grab active:cursor-grabbing">
+          <!-- Target cards injected dynamically -->
+        </div>
+        <button id="btnTargetScrollRight" type="button" title="Geser ke Kanan" class="hidden btn-toon toon-yellow w-8 h-14 sm:w-9 sm:h-16 rounded-2xl font-cartoon font-bold text-base sm:text-lg text-[#2b1d16] items-center justify-center shrink-0 z-10">
+          ▶
+        </button>
       </div>
     </div>
   </footer>
@@ -395,46 +403,62 @@
         <!-- TAB 4: STUDIO ASET (AUTO-GENERATE AI & UPLOAD LANGSUNG DI WEB) -->
         <div id="tabContentStudio" class="hidden space-y-4">
           <div class="toon-box rounded-3xl p-4 sm:p-5 bg-[#fffdf7]">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
               <div>
                 <h2 class="font-cartoon font-bold text-xl sm:text-2xl text-[#2b1d16]">🎨 Studio Aset Kartun (Mode Admin Permanen)</h2>
-                <p class="text-xs sm:text-sm font-bold text-[#5c4335]">Generate gabungan latar & benda sekaligus, simpan permanen di database, serta kelola 200 slot latar tambahan!</p>
+                <p class="text-xs sm:text-sm font-bold text-[#5c4335] mt-0.5">Generate gabungan latar & benda sekaligus, simpan permanen di database, serta kelola 200 slot latar tambahan!</p>
               </div>
-              <div class="flex items-center gap-2 self-start">
-                <span class="toon-mint px-3 py-1.5 rounded-2xl text-[11px] font-extrabold">🔒 Tersimpan Permanen</span>
-                <button id="btnResetCustomAssets" class="btn-toon toon-pill px-3 py-1.5 rounded-2xl font-cartoon font-bold text-xs text-rose-600">
-                  🛡️ Admin Reset
+              <div class="flex items-center gap-2 shrink-0 self-start md:self-center">
+                <span class="toon-mint px-3 py-1.5 rounded-2xl text-xs font-extrabold whitespace-nowrap">🔒 Tersimpan Permanen</span>
+                <button id="btnResetCustomAssets" class="btn-toon toon-pill px-3 py-1.5 rounded-2xl font-cartoon font-bold text-xs text-rose-600 whitespace-nowrap flex items-center gap-1">
+                  <span>🛡️</span>
+                  <span>Admin Reset</span>
                 </button>
               </div>
             </div>
 
             <!-- Auto-Generate AI Control Box -->
-            <div class="toon-yellow rounded-3xl p-4 mb-5">
-              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-                <div>
-                  <div class="inline-block bg-white border-2 border-[#2b1d16] px-2.5 py-0.5 rounded-full text-[11px] font-extrabold mb-1">✨ Generator Gabungan AI (Permanen Kecuali Diubah Admin)</div>
-                  <h3 class="font-cartoon font-bold text-base sm:text-lg text-[#2b1d16]">Generate Latar + Benda Sekaligus</h3>
-                  <p class="text-xs font-bold text-[#4a3529]">Pilih slot latar (1–100 bawaan atau 101–300 slot kosong tambahan), lalu buat gambar latar beserta 6 benda tematiknya dalam satu klik!</p>
+            <div class="toon-yellow rounded-3xl p-4 sm:p-5 mb-5">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                <div class="lg:col-span-7 space-y-2">
+                  <div class="inline-flex items-center gap-1.5 bg-white border-2 border-[#2b1d16] px-3 py-1 rounded-2xl sm:rounded-full text-[11px] font-extrabold">
+                    <span>✨ Generator Gabungan AI (Permanen Kecuali Diubah Admin)</span>
+                  </div>
+                  <h3 class="font-cartoon font-bold text-base sm:text-lg text-[#2b1d16] leading-snug">Generate Latar + Benda Sekaligus</h3>
+                  <p class="text-xs font-bold text-[#4a3529] leading-relaxed">Pilih slot latar (1–100 bawaan atau 101–300 slot kosong tambahan), lalu buat gambar latar beserta deteksi benda otomatis dalam satu klik!</p>
+                  <div class="pt-1 flex items-center gap-2 max-w-md">
+                    <input id="studioGeminiKeyInput" type="password" placeholder="Opsional: Tempel Gemini API Key untuk AI di Portal..." class="bg-white/95 border-2 border-[#2b1d16] rounded-xl px-3 py-1.5 text-xs font-bold text-[#2b1d16] outline-none flex-1 min-w-0" />
+                    <button id="btnSaveStudioApiKey" class="btn-toon toon-pill px-3 py-1.5 rounded-xl font-cartoon font-bold text-xs shrink-0 whitespace-nowrap">💾 Simpan Key</button>
+                  </div>
                 </div>
-                <div class="flex flex-wrap gap-2 shrink-0">
-                  <button id="btnAutoGenCombined" class="btn-toon bg-gradient-to-b from-[#ff8787] to-[#fa5252] text-white border-[3px] border-[#2b1d16] shadow-[0_4px_0_#2b1d16] px-4 py-2.5 rounded-2xl font-cartoon font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5">
+                <div class="lg:col-span-5 grid grid-cols-2 gap-2.5">
+                  <button id="btnAutoGenCombined" class="btn-toon bg-gradient-to-b from-[#ff8787] to-[#fa5252] text-white border-[3px] border-[#2b1d16] shadow-[0_4px_0_#2b1d16] px-3 py-2.5 rounded-2xl font-cartoon font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 whitespace-nowrap">
                     <span>⚡</span>
-                    <span>Generate Gabungan (Latar + Benda)</span>
+                    <span>Generate Latar Ini</span>
                   </button>
-                  <button id="btnAutoGenAllBg" class="btn-toon toon-blue text-white px-3.5 py-2.5 rounded-2xl font-cartoon font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5">
+                  <button id="btnBatchGenAll" class="btn-toon bg-gradient-to-b from-[#9775fa] to-[#7048e8] text-white border-[3px] border-[#2b1d16] shadow-[0_4px_0_#2b1d16] px-3 py-2.5 rounded-2xl font-cartoon font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 whitespace-nowrap">
+                    <span>🚀</span>
+                    <span>Generate Semua</span>
+                  </button>
+                  <button id="btnAutoGenAllBg" class="btn-toon toon-blue text-white px-3 py-2.5 rounded-2xl font-cartoon font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 whitespace-nowrap">
                     <span>🖼️</span>
                     <span>Latar Saja</span>
                   </button>
-                  <button id="btnAutoGenItems" class="btn-toon toon-mint px-3.5 py-2.5 rounded-2xl font-cartoon font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5">
+                  <button id="btnAutoGenItems" class="btn-toon toon-mint px-3 py-2.5 rounded-2xl font-cartoon font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 whitespace-nowrap">
                     <span>🧸</span>
                     <span>Benda Saja</span>
                   </button>
                 </div>
               </div>
               <!-- Status / Progress Indicator -->
-              <div id="studioStatusBox" class="hidden mt-3 bg-white/90 border-2 border-[#2b1d16] rounded-2xl px-3.5 py-2 flex items-center gap-2.5 text-xs font-extrabold text-[#2b1d16]">
-                <span class="animate-spin text-base">⏳</span>
-                <span id="studioStatusText">Sedang menggambar ilustrasi kartun...</span>
+              <div id="studioStatusBox" class="hidden mt-3.5 bg-white/95 border-2 border-[#2b1d16] rounded-2xl px-3.5 py-2 flex items-center justify-between gap-2.5 text-xs font-extrabold text-[#2b1d16]">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="animate-spin text-base shrink-0">⏳</span>
+                  <span id="studioStatusText" class="truncate">Sedang menggambar ilustrasi kartun...</span>
+                </div>
+                <button id="btnCancelBatchGen" class="hidden btn-toon bg-rose-500 text-white px-2.5 py-1 rounded-xl font-cartoon font-bold text-[11px] shrink-0 whitespace-nowrap">
+                  ⏹️ Hentikan
+                </button>
               </div>
             </div>
 
@@ -1722,11 +1746,16 @@ const BASE_WORLD_THEMES = [
       // Turquoise Tent Interior Walls
       ctx.fillStyle = '#4ecdc4';
       ctx.fillRect(0, 0, WORLD_W, 410);
-      // Tent vertical panel seams
+      // Tent vertical panel seams & wall patches
       ctx.strokeStyle = INK; ctx.lineWidth = 4;
       [330, 700, 1070].forEach((sx) => {
         ctx.beginPath(); ctx.moveTo(sx, 0); ctx.lineTo(sx, 360); ctx.stroke();
       });
+      ctx.save();
+      ctx.translate(960, 95);
+      ctx.beginPath(); ctx.roundRect(-24, -18, 48, 36, 6);
+      fillStroke(ctx, '#3b82f6', INK, 2.5);
+      ctx.restore();
 
       // Warm Wooden Tent Floor
       ctx.fillStyle = '#e6b88a';
@@ -1734,11 +1763,39 @@ const BASE_WORLD_THEMES = [
       ctx.strokeStyle = INK; ctx.lineWidth = 4;
       ctx.beginPath(); ctx.moveTo(0, 355); ctx.lineTo(WORLD_W, 355); ctx.stroke();
 
-      // Floor plank & crack details (like reference image)
+      // Floor plank & wood grain details
       ctx.strokeStyle = '#c69263'; ctx.lineWidth = 2.5;
       [480, 620, 760].forEach((fy) => {
         ctx.beginPath(); ctx.moveTo(0, fy); ctx.lineTo(WORLD_W, fy); ctx.stroke();
       });
+
+      // Wall-mounted Shovel & Worm (Center Back Wall)
+      ctx.save();
+      ctx.translate(585, 165);
+      ctx.beginPath(); ctx.roundRect(-85, -8, 170, 16, 6);
+      fillStroke(ctx, '#d97706', INK, 3.5);
+      ctx.beginPath(); ctx.moveTo(-85, -24); ctx.lineTo(-140, -18); ctx.lineTo(-140, 18); ctx.lineTo(-85, 24); ctx.closePath();
+      fillStroke(ctx, '#b197fc', INK, 3.5);
+      [[-35, 0], [35, 0]].forEach(([bx, by]) => {
+        ctx.beginPath(); ctx.roundRect(bx - 10, by - 14, 20, 28, 5);
+        fillStroke(ctx, '#74c0fc', INK, 3);
+      });
+      ctx.restore();
+
+      // Hanging Lantern on Right Wall
+      ctx.save();
+      ctx.translate(1195, 195);
+      ctx.beginPath(); ctx.moveTo(0, -120); ctx.lineTo(0, -48);
+      ctx.strokeStyle = '#d97706'; ctx.lineWidth = 7; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-28, -32); ctx.lineTo(0, -48); ctx.lineTo(28, -32); ctx.closePath();
+      fillStroke(ctx, '#9775fa', INK, 3.5);
+      ctx.beginPath(); ctx.roundRect(-24, -32, 48, 56, 16);
+      fillStroke(ctx, '#e7f5ff', INK, 3.5);
+      ctx.beginPath(); ctx.ellipse(0, -2, 10, 16, 0, 0, Math.PI * 2);
+      fillStroke(ctx, '#fff3bf', INK, 2.5);
+      ctx.beginPath(); ctx.roundRect(-26, 22, 52, 14, 6);
+      fillStroke(ctx, '#9775fa', INK, 3.5);
+      ctx.restore();
 
       // Pink Striped Center Camping Mat/Rug
       ctx.save();
@@ -1752,17 +1809,44 @@ const BASE_WORLD_THEMES = [
       }
       ctx.restore();
 
+      // Spilled Ketchup & Butter Knife on Pink Rug
+      ctx.save();
+      ctx.translate(495, 425);
+      ctx.beginPath(); ctx.ellipse(-28, 18, 26, 12, -0.2, 0, Math.PI * 2);
+      fillStroke(ctx, '#fa5252', INK, 2.5);
+      ctx.rotate(-0.25);
+      ctx.beginPath(); ctx.roundRect(-45, -7, 36, 14, 5);
+      fillStroke(ctx, '#4dabf7', INK, 3);
+      ctx.beginPath(); ctx.moveTo(-9, -6); ctx.lineTo(48, -2); ctx.lineTo(42, 7); ctx.lineTo(-9, 6); ctx.closePath();
+      fillStroke(ctx, '#e9ecef', INK, 3);
+      ctx.restore();
+
+      // Band-aid & Matchbox on Rug
+      ctx.save();
+      ctx.translate(825, 465);
+      ctx.rotate(-0.15);
+      ctx.beginPath(); ctx.roundRect(-28, -10, 56, 20, 8);
+      fillStroke(ctx, '#74c0fc', INK, 2.8);
+      ctx.beginPath(); ctx.rect(-10, -8, 20, 16);
+      fillStroke(ctx, '#ffffff', INK, 2);
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(770, 525);
+      ctx.beginPath(); ctx.roundRect(-26, -12, 52, 24, 4);
+      fillStroke(ctx, '#ff6b6b', INK, 2.8);
+      ctx.beginPath(); ctx.moveTo(-36, -6); ctx.lineTo(14, -14);
+      ctx.strokeStyle = '#ffd43b'; ctx.lineWidth = 4; ctx.stroke();
+      ctx.restore();
+
       // Yellow Polka-Dot Sleeping Bag & Pillow on Right
       ctx.save();
       ctx.translate(1075, 535);
       drawGroundShadow(ctx, 145, 35, 165);
-      // Pillow
       ctx.beginPath(); ctx.roundRect(-125, -210, 250, 78, 28);
       fillStroke(ctx, '#fff3bf', INK, 4);
-      // Sleeping bag body
       ctx.beginPath(); ctx.roundRect(-135, -145, 270, 320, 42);
       fillStroke(ctx, '#fcc419', INK, 4);
-      // Polka dots
       ctx.fillStyle = '#f59f00';
       for (let py = -105; py <= 135; py += 55) {
         for (let px = -90; px <= 90; px += 60) {
@@ -1775,24 +1859,20 @@ const BASE_WORLD_THEMES = [
       ctx.save();
       ctx.translate(690, 290);
       drawGroundShadow(ctx, 90, 22, 72);
-      // Rolled mat on top
       ctx.beginPath(); ctx.roundRect(-92, -72, 184, 38, 18);
       fillStroke(ctx, '#9775fa', INK, 4);
-      // Main green/yellow pack
       ctx.beginPath(); ctx.roundRect(-78, -42, 156, 114, 26);
       fillStroke(ctx, '#51cf66', INK, 4);
       ctx.beginPath(); ctx.roundRect(-55, 8, 110, 56, 16);
       fillStroke(ctx, '#ffd43b', INK, 3.5);
       ctx.restore();
 
-      // Acoustic Guitar on Left Wall
+      // Acoustic Guitar & Gas Cylinder on Left
       ctx.save();
       ctx.translate(225, 265);
       ctx.rotate(-0.18);
-      // Neck
       ctx.beginPath(); ctx.roundRect(-11, -135, 22, 115, 6);
       fillStroke(ctx, '#d97706', INK, 3.5);
-      // Body
       ctx.beginPath(); ctx.arc(0, 5, 42, 0, Math.PI * 2);
       ctx.arc(0, 52, 54, 0, Math.PI * 2);
       fillStroke(ctx, '#f59f00', INK, 4);
@@ -1800,11 +1880,23 @@ const BASE_WORLD_THEMES = [
       fillStroke(ctx, '#495057', INK, 3);
       ctx.restore();
 
-      // Red Wooden Camp Table (Left) & Blue Checkered Mini Table (Front Center)
+      ctx.save();
+      ctx.translate(72, 375);
+      ctx.beginPath(); ctx.roundRect(-28, -55, 56, 110, 22);
+      fillStroke(ctx, '#f1f3f5', INK, 3.5);
+      ctx.beginPath(); ctx.roundRect(-14, -70, 28, 18, 6);
+      fillStroke(ctx, '#ced4da', INK, 3);
+      ctx.restore();
+
+      // Red Wooden Camp Table (Left) with Plate & Blue Checkered Mini Table (Front Center)
       ctx.save();
       ctx.translate(215, 440);
       ctx.beginPath(); ctx.roundRect(-85, -35, 170, 68, 12);
       fillStroke(ctx, '#fa5252', INK, 4);
+      ctx.beginPath(); ctx.ellipse(0, -14, 42, 18, 0, 0, Math.PI * 2);
+      fillStroke(ctx, '#ffd43b', INK, 3);
+      ctx.beginPath(); ctx.ellipse(0, -17, 32, 12, 0, 0, Math.PI * 2);
+      fillStroke(ctx, '#ff6b6b', INK, 2.5);
       ctx.restore();
 
       ctx.save();
@@ -1818,6 +1910,11 @@ const BASE_WORLD_THEMES = [
           if ((r + c) % 2 === 0) ctx.fillRect(-98 + c * 33, -38 + r * 26, 30, 23);
         }
       }
+      // Paper Tissue Roll on Left Corner of Table
+      ctx.beginPath(); ctx.roundRect(-92, -92, 44, 62, 10);
+      fillStroke(ctx, '#ffffff', INK, 3);
+      ctx.beginPath(); ctx.ellipse(-70, -92, 22, 8, 0, 0, Math.PI * 2);
+      fillStroke(ctx, '#f8f9fa', INK, 2.5);
       ctx.restore();
 
       // Pink Camping Stove (Left Center)
@@ -1827,13 +1924,61 @@ const BASE_WORLD_THEMES = [
       fillStroke(ctx, '#f06595', INK, 3.5);
       ctx.restore();
 
+      // Front Clutter: White Polka-Dot Teapot, Pink Cap, Screwdriver, Pump & Coiled Rope
+      ctx.save();
+      ctx.translate(985, 705);
+      drawGroundShadow(ctx, 48, 14, 34);
+      ctx.beginPath(); ctx.ellipse(0, 4, 42, 34, 0, 0, Math.PI * 2);
+      fillStroke(ctx, '#ffffff', INK, 3.5);
+      ctx.fillStyle = '#e599f7';
+      [[-16, -4], [4, -10], [18, 6], [-6, 16]].forEach(([px, py]) => {
+        ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.beginPath(); ctx.ellipse(0, -28, 18, 8, 0, 0, Math.PI * 2);
+      fillStroke(ctx, '#cc5de8', INK, 3);
+      ctx.restore();
+
+      // Pink & White Cap on Right
+      ctx.save();
+      ctx.translate(1245, 645);
+      ctx.beginPath(); ctx.arc(0, 0, 34, Math.PI, 0); ctx.closePath();
+      fillStroke(ctx, '#f783ac', INK, 3.5);
+      ctx.beginPath(); ctx.ellipse(-26, 4, 28, 10, -0.15, 0, Math.PI * 2);
+      fillStroke(ctx, '#ffffff', INK, 3);
+      ctx.restore();
+
+      // Screwdriver & Air Pump on Front Floor
+      ctx.save();
+      ctx.translate(405, 725);
+      ctx.beginPath(); ctx.roundRect(-42, -9, 38, 18, 8);
+      fillStroke(ctx, '#ff6b6b', INK, 3);
+      ctx.beginPath(); ctx.roundRect(-4, -4, 42, 8, 3);
+      fillStroke(ctx, '#ced4da', INK, 2.5);
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(435, 795);
+      ctx.beginPath(); ctx.roundRect(-48, -11, 78, 22, 8);
+      fillStroke(ctx, '#9775fa', INK, 3);
+      ctx.beginPath(); ctx.roundRect(30, -16, 14, 32, 5);
+      fillStroke(ctx, '#51cf66', INK, 3);
+      ctx.restore();
+
+      // Coiled Rope & Wooden Planks Bottom Left
+      ctx.save();
+      ctx.translate(185, 785);
+      ctx.strokeStyle = '#d97706'; ctx.lineWidth = 8;
+      ctx.beginPath(); ctx.ellipse(0, 0, 75, 28, 0.1, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(-65, 10, 120, 24, 6);
+      fillStroke(ctx, '#f59f00', INK, 3.5);
+      ctx.restore();
+
       // Purple Tent Entrance Drapes & Colorful Bunting Flags at Top
       ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(380, 0); ctx.quadraticCurveTo(180, 110, 0, 175); ctx.closePath();
       fillStroke(ctx, '#845ef7', INK, 4);
       ctx.beginPath(); ctx.moveTo(WORLD_W, 0); ctx.lineTo(1020, 0); ctx.quadraticCurveTo(1220, 110, WORLD_W, 175); ctx.closePath();
       fillStroke(ctx, '#845ef7', INK, 4);
 
-      // Bunting Rope & Triangles
       ctx.beginPath(); ctx.moveTo(160, 125); ctx.quadraticCurveTo(560, 75, 950, 25);
       ctx.strokeStyle = '#d97706'; ctx.lineWidth = 6; ctx.stroke();
       const flagColors = ['#ff6b6b', '#845ef7', '#f06595', '#fcc419', '#51cf66', '#339af0'];
@@ -1845,7 +1990,7 @@ const BASE_WORLD_THEMES = [
         fillStroke(ctx, flagColors[i % flagColors.length], INK, 3);
       }
 
-      // Decorative Clutter (Paper Map, Ants, Chips, Rope at bottom)
+      // Paper Map on Pink Rug
       ctx.save();
       ctx.translate(545, 485);
       ctx.beginPath(); ctx.moveTo(-75, -25); ctx.lineTo(65, -35); ctx.lineTo(85, 22); ctx.lineTo(-55, 32); ctx.closePath();
@@ -2672,16 +2817,65 @@ function buildLevelData(difficulty, levelNum) {
   const diffOffset = difficulty === 'easy' ? 1000 : difficulty === 'medium' ? 2000 : 3000;
   const rng = seededRandom(diffOffset + levelNum * 37);
 
+  // Level 1 mencari 10 barang, dan setiap level berikutnya bertambah (+1 per level)
+  const diffBonus = difficulty === 'easy' ? 0 : difficulty === 'medium' ? 2 : 4;
+  const targetItemCount = Math.min(ITEM_CATALOG.length, 10 + (levelNum - 1) + diffBonus);
+
   // Gunakan 100 latar utama + slot tambahan (101-300) yang sudah diisi Admin
   const activeThemesPool = WORLD_THEMES.filter(
     (t) => !t.isEmptySlot || Boolean(CUSTOM_ASSETS.backgrounds[t.name])
   );
   const theme = activeThemesPool[(levelNum - 1) % activeThemesPool.length];
-  const timeReduction = Math.floor(((levelNum - 1) / 99) * (meta.baseTime - meta.minTime));
-  const timeLimit = Math.max(meta.minTime, meta.baseTime - timeReduction);
+  const hasCustomBg = Boolean(CUSTOM_ASSETS.backgrounds[theme.name]);
+  const detectedList = CUSTOM_ASSETS.detectedItems?.[theme.name] || [];
+  const baseTimeByCount = meta.baseTime + Math.max(0, targetItemCount - 10) * 6;
+  const timeReduction = Math.floor(((levelNum - 1) / 99) * 25);
+  const timeLimit = Math.max(meta.minTime, baseTimeByCount - timeReduction);
+
+  // Jika latar memiliki hasil deteksi AI langsung dari gambarnya, pakai benda asli dari gambar tersebut!
+  if (hasCustomBg && detectedList.length > 0) {
+    const pool = [...detectedList];
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    const count = Math.min(targetItemCount, pool.length);
+    const chosenNativeItems = pool.slice(0, count).map((det, idx) => ({
+      id: `det_${idx}_${det.id}`,
+      name: det.name,
+      x: det.x,
+      y: det.y,
+      r: Math.max(meta.hitR, det.r || 32),
+      cropUrl: det.cropUrl,
+      isNativeFromBg: true
+    }));
+
+    return {
+      difficulty,
+      levelNum,
+      tag: `${meta.icon} ${meta.label} • Lv.${levelNum}`,
+      name: `${theme.displayName || theme.name} #${levelNum}`,
+      timeLimit,
+      drawBackground: theme.drawBackground,
+      interactiveProps: [],
+      items: chosenNativeItems
+    };
+  }
+
+  // Bangun daftar titik posisi (spots) yang cukup hingga 60 item tanpa bertumpuk
+  const spotsPool = [...theme.spots];
+  let guard = 0;
+  while (spotsPool.length < targetItemCount && guard < 1200) {
+    guard++;
+    const candX = Math.round(95 + rng() * (WORLD_W - 190));
+    const candY = Math.round(140 + rng() * (WORLD_H - 220));
+    const tooClose = spotsPool.some((s) => Math.hypot(s.x - candX, s.y - candY) < 62);
+    if (!tooClose) {
+      spotsPool.push({ x: candX, y: candY });
+    }
+  }
 
   // Shuffle spots deterministically
-  const spotsPool = [...theme.spots];
   for (let i = spotsPool.length - 1; i > 0; i--) {
     const j = Math.floor(rng() * (i + 1));
     [spotsPool[i], spotsPool[j]] = [spotsPool[j], spotsPool[i]];
@@ -2695,11 +2889,11 @@ function buildLevelData(difficulty, levelNum) {
   }
 
   const chosenItems = [];
-  for (let i = 0; i < meta.itemCount; i++) {
+  for (let i = 0; i < targetItemCount; i++) {
     const baseItem = itemsPool[i];
     const spot = spotsPool[i];
-    const jitterX = (rng() - 0.5) * 18;
-    const jitterY = (rng() - 0.5) * 14;
+    const jitterX = (rng() - 0.5) * 14;
+    const jitterY = (rng() - 0.5) * 12;
     const rot = difficulty === 'easy' ? 0 : (rng() - 0.5) * 0.55;
     chosenItems.push({
       id: baseItem.id,
@@ -2716,10 +2910,10 @@ function buildLevelData(difficulty, levelNum) {
     difficulty,
     levelNum,
     tag: `${meta.icon} ${meta.label} • Lv.${levelNum}`,
-    name: `${theme.name} #${levelNum}`,
+    name: `${theme.displayName || theme.name} #${levelNum}`,
     timeLimit,
     drawBackground: theme.drawBackground,
-    interactiveProps: theme.interactiveProps || [],
+    interactiveProps: hasCustomBg ? [] : (theme.interactiveProps || []),
     items: chosenItems
   };
 }
@@ -3162,6 +3356,7 @@ function claimAchievement(ach) {
 // --- RENDER STAGE SELECTOR (100 LEVELS PER DIFFICULTY) ---
 function renderLevelSelector() {
   const diffMeta = DIFFICULTY_META[state.selectedDiff];
+  const diffBonus = state.selectedDiff === 'easy' ? 0 : state.selectedDiff === 'medium' ? 2 : 4;
   const diffStarsMap = profile.starsByDiff[state.selectedDiff] || {};
   let diffTotalStars = 0;
   Object.values(diffStarsMap).forEach((s) => (diffTotalStars += s));
@@ -3175,6 +3370,7 @@ function renderLevelSelector() {
     const isUnlocked = lv === 1 || (diffStarsMap[lv - 1] || 0) > 0;
     const starStr = !isUnlocked ? '🔒' : stars > 0 ? '⭐'.repeat(stars) : '☆☆☆';
     const themeName = WORLD_THEMES[(lv - 1) % WORLD_THEMES.length].name.split(' ')[0];
+    const levelItemTarget = Math.min(ITEM_CATALOG.length, 10 + (lv - 1) + diffBonus);
 
     const card = document.createElement('button');
     card.className = `btn-toon ${
@@ -3190,7 +3386,7 @@ function renderLevelSelector() {
         <span class="text-[10px] font-extrabold ${!isUnlocked ? 'text-stone-600' : 'text-amber-700'}">${starStr}</span>
       </div>
       <div class="text-[11px] font-bold text-[#5c4335] truncate mt-1">${
-        !isUnlocked ? `Terkunci (Lv.${lv - 1})` : `${themeName} • ${diffMeta.itemCount}🔍`
+        !isUnlocked ? `Terkunci (Lv.${lv - 1})` : `${themeName} • ${levelItemTarget}🔍`
       }</div>
     `;
     card.onclick = () => {
@@ -3336,8 +3532,38 @@ function updateTimerDisplay() {
 }
 
 // --- RENDER BOTTOM TARGET TRAY (GAYA KOTAK PUTIH + COUNTER 0/1 SEPERTI REFERENSI) ---
+function updateTargetTrayNav() {
+  const btnLeft = document.getElementById('btnTargetScrollLeft');
+  const btnRight = document.getElementById('btnTargetScrollRight');
+  if (!btnLeft || !btnRight || !targetListEl) return;
+
+  const hasOverflow = targetListEl.scrollWidth > targetListEl.clientWidth + 4;
+  if (!hasOverflow) {
+    btnLeft.classList.add('hidden');
+    btnLeft.classList.remove('flex');
+    btnRight.classList.add('hidden');
+    btnRight.classList.remove('flex');
+    targetListEl.classList.add('sm:justify-center');
+    return;
+  }
+
+  targetListEl.classList.remove('sm:justify-center');
+  btnLeft.classList.remove('hidden');
+  btnLeft.classList.add('flex');
+  btnRight.classList.remove('hidden');
+  btnRight.classList.add('flex');
+
+  const atStart = targetListEl.scrollLeft <= 4;
+  const atEnd = targetListEl.scrollLeft + targetListEl.clientWidth >= targetListEl.scrollWidth - 4;
+  btnLeft.disabled = atStart;
+  btnRight.disabled = atEnd;
+  btnLeft.classList.toggle('opacity-45', atStart);
+  btnRight.classList.toggle('opacity-45', atEnd);
+}
+
 function renderTargetCards() {
   const level = state.activeLevel;
+  const prevScrollLeft = targetListEl.scrollLeft;
   targetListEl.innerHTML = '';
 
   level.items.forEach((item) => {
@@ -3354,15 +3580,22 @@ function renderTargetCards() {
     const miniCanvas = document.createElement('canvas');
     miniCanvas.width = 48;
     miniCanvas.height = 44;
-    miniCanvas.className = 'w-10 h-9 sm:w-11 sm:h-10 shrink-0';
+    miniCanvas.className = 'w-10 h-9 sm:w-11 sm:h-10 shrink-0 rounded-lg object-cover pointer-events-none';
     const mctx = miniCanvas.getContext('2d');
-    mctx.translate(24, 22);
-    if (CartoonItems[item.id]) {
-      CartoonItems[item.id](mctx, 0.92, false);
+    if (item.cropUrl) {
+      const cropImg = getLoadedAsset(item.cropUrl);
+      if (cropImg) {
+        mctx.drawImage(cropImg, 2, 0, 44, 44);
+      }
+    } else {
+      mctx.translate(24, 22);
+      if (CartoonItems[item.id]) {
+        CartoonItems[item.id](mctx, 0.92, false);
+      }
     }
 
     const counterLabel = document.createElement('span');
-    counterLabel.className = `text-[11px] sm:text-xs font-cartoon font-bold leading-none mt-0.5 ${
+    counterLabel.className = `text-[11px] sm:text-xs font-cartoon font-bold leading-none mt-0.5 pointer-events-none ${
       isFound ? 'text-emerald-700' : 'text-[#2b1d16]'
     }`;
     counterLabel.textContent = isFound ? '1/1 ✓' : '0/1';
@@ -3371,621 +3604,53 @@ function renderTargetCards() {
     card.appendChild(counterLabel);
     targetListEl.appendChild(card);
   });
+
+  targetListEl.scrollLeft = prevScrollLeft;
+  requestAnimationFrame(updateTargetTrayNav);
 }
 
-// --- TOAST BANNER ---
-let toastTimeout = null;
-function showToast(msg, isError = false) {
-  toastBanner.textContent = msg;
-  toastBanner.className = `pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 toon-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold transition-opacity duration-200 z-20 whitespace-nowrap ${
-    isError ? 'bg-rose-100 text-rose-700' : 'bg-amber-200 text-[#2b1d16]'
-  }`;
-  toastBanner.style.opacity = '1';
-  clearTimeout(toastTimeout);
-  toastTimeout = setTimeout(() => {
-    toastBanner.style.opacity = '0';
-  }, 1500);
-}
+// Kontrol Geser Mouse, Roda Mouse & Tombol Anak Panah pada Baki Target
+let isTrayDragging = false;
+let trayStartX = 0;
+let trayStartScrollLeft = 0;
 
-// --- CARTOON EFFECTS ON FOUND ---
-function spawnFoundEffects(wx, wy, points, itemId) {
-  const colors = ['#ffd43b', '#51cf66', '#4dabf7', '#ff6b6b'];
-  for (let i = 0; i < 22; i++) {
-    const angle = (Math.PI * 2 * i) / 22 + Math.random() * 0.2;
-    const speed = 2 + Math.random() * 4.5;
-    state.particles.push({
-      x: wx,
-      y: wy,
-      vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed,
-      size: 4 + Math.random() * 4,
-      color: colors[i % colors.length],
-      alpha: 1
-    });
-  }
-
-  state.ripples.push({
-    x: wx,
-    y: wy,
-    radius: 10,
-    maxRadius: 85,
-    alpha: 1,
-    color: '#51cf66'
-  });
-
-  state.floatingTexts.push({
-    x: wx,
-    y: wy - 14,
-    text: `+${points}!`,
-    color: '#ffd43b',
-    alpha: 1,
-    vy: -1.5
-  });
-
-  // Spawn Find-Out style flying item toward bottom tray!
-  if (itemId) {
-    const rect = canvasContainer.getBoundingClientRect();
-    const startSx = state.offsetX + wx * state.scale;
-    const startSy = state.offsetY + wy * state.scale;
-    const targetCard = targetListEl.querySelector(`[data-item-id="${itemId}"]`);
-    let endSx = rect.width / 2;
-    let endSy = rect.height + 24;
-    if (targetCard) {
-      const cRect = targetCard.getBoundingClientRect();
-      endSx = cRect.left - rect.left + cRect.width / 2;
-      endSy = cRect.top - rect.top + cRect.height / 2;
-    }
-    state.flyingItems.push({
-      id: itemId,
-      sx: startSx,
-      sy: startSy,
-      ex: endSx,
-      ey: endSy,
-      progress: 0
-    });
-  }
-}
-
-// --- CLICK / TAP DETECTION ---
-function screenToWorld(clientX, clientY) {
-  const rect = canvasContainer.getBoundingClientRect();
-  return {
-    wx: (clientX - rect.left - state.offsetX) / state.scale,
-    wy: (clientY - rect.top - state.offsetY) / state.scale
-  };
-}
-
-function handleSceneClick(clientX, clientY) {
-  if (!state.isPlaying) return;
-  const level = state.activeLevel;
-  const { wx, wy } = screenToWorld(clientX, clientY);
-
-  // 1. Check if player tapped a closed Interactive Prop (like Find Out!)
-  const props = level.interactiveProps || [];
-  for (let i = props.length - 1; i >= 0; i--) {
-    const prop = props[i];
-    if (state.openedProps.has(prop.id)) continue;
-    if (Math.abs(wx - prop.x) <= prop.rx && Math.abs(wy - prop.y) <= prop.ry) {
-      state.openedProps.add(prop.id);
-      sfx.playPop(540, 'triangle', 0.2, 0.22);
-      state.ripples.push({
-        x: prop.x,
-        y: prop.y,
-        radius: 12,
-        maxRadius: 90,
-        alpha: 1,
-        color: '#ffd43b'
-      });
-      showToast('✨ Terbuka! Cek benda di baliknya!');
-      return;
-    }
-  }
-
-  // 2. Check hidden objects (only clickable if not covered by a closed prop)
-  let hitItem = null;
-  for (let i = level.items.length - 1; i >= 0; i--) {
-    const item = level.items[i];
-    if (state.foundIds.has(item.id)) continue;
-    const isCovered = props.some(
-      (p) => !state.openedProps.has(p.id) && Math.abs(item.x - p.x) <= p.rx && Math.abs(item.y - p.y) <= p.ry
-    );
-    if (isCovered) continue;
-    if (Math.hypot(wx - item.x, wy - item.y) <= item.r + 6) {
-      hitItem = item;
-      break;
-    }
-  }
-
-  if (hitItem) {
-    state.foundIds.add(hitItem.id);
-    const now = Date.now();
-    state.combo = now - state.lastFoundTime < 6500 ? state.combo + 1 : 1;
-    state.lastFoundTime = now;
-
-    const points = 100 + (state.combo - 1) * 50;
-    state.score += points;
-    document.getElementById('hudScore').textContent = state.score;
-    document.getElementById('foundCount').textContent = state.foundIds.size;
-
-    // Update Achievement Progress
-    profile.stats.dailyFound++;
-    profile.stats.weeklyFound++;
-    profile.stats.monthlyFound++;
-    if (state.combo > profile.stats.dailyMaxCombo) {
-      profile.stats.dailyMaxCombo = state.combo;
-    }
-    saveProfile();
-
-    sfx.playFound(state.combo);
-    spawnFoundEffects(hitItem.x, hitItem.y, points, hitItem.id);
-    renderTargetCards();
-
-    const comboText = state.combo > 1 ? ` (Kombo x${state.combo}!)` : '';
-    showToast(`🎉 Ketemu ${hitItem.name}!${comboText}`);
-
-    if (state.foundIds.size === level.items.length) {
-      setTimeout(() => endLevel(true), 750);
-    }
-  } else {
-    if (state.shieldActive) {
-      state.shieldActive = false;
-      document.getElementById('shieldBadge').textContent = profile.shields || 0;
-      sfx.playPop(620, 'sine', 0.18, 0.16);
-      state.ripples.push({
-        x: wx,
-        y: wy,
-        radius: 8,
-        maxRadius: 50,
-        alpha: 0.95,
-        color: '#4dabf7'
-      });
-      state.floatingTexts.push({
-        x: wx,
-        y: wy - 10,
-        text: '🛡️ Terlindungi!',
-        color: '#4dabf7',
-        alpha: 1,
-        vy: -1.3
-      });
-      showToast('🛡️ Perisai melindungimu dari penalti!');
-      return;
-    }
-
-    state.combo = 0;
-    sfx.playWrong();
-
-    state.ripples.push({
-      x: wx,
-      y: wy,
-      radius: 6,
-      maxRadius: 42,
-      alpha: 0.95,
-      color: '#fa5252'
-    });
-
-    canvasContainer.classList.remove('shake');
-    void canvasContainer.offsetWidth;
-    canvasContainer.classList.add('shake');
-
-    if (state.selectedMode === 'timed') {
-      state.timeLeft = Math.max(0, state.timeLeft - 5);
-      updateTimerDisplay();
-      state.floatingTexts.push({
-        x: wx,
-        y: wy - 10,
-        text: '-5d',
-        color: '#ff6b6b',
-        alpha: 1,
-        vy: -1.3
-      });
-      showToast('Oops! Salah ketuk (-5 detik)', true);
-      if (state.timeLeft <= 0) {
-        endLevel(false);
-      }
-    } else {
-      state.floatingTexts.push({
-        x: wx,
-        y: wy - 10,
-        text: 'Oops!',
-        color: '#ff6b6b',
-        alpha: 1,
-        vy: -1.3
-      });
-      showToast('Bukan di situ! Coba cari lagi 🌿', true);
-    }
-  }
-}
-
-// --- HINT RADAR & TIME BOOST ---
-function triggerHint() {
-  if (!state.isPlaying) return;
-  if (profile.hints <= 0) {
-    showToast('🔍 Kaca Pembesar habis! Beli di Toko Lobby.', true);
-    return;
-  }
-
-  const level = state.activeLevel;
-  const unfound = level.items.filter((it) => !state.foundIds.has(it.id));
-  if (unfound.length === 0) return;
-
-  const target = unfound[Math.floor(Math.random() * unfound.length)];
-  profile.hints--;
-  saveProfile();
-  sfx.playHint();
-
-  // Check if target is hidden behind a closed prop
-  const coveringProp = (level.interactiveProps || []).find(
-    (p) => !state.openedProps.has(p.id) && Math.abs(target.x - p.x) <= p.rx && Math.abs(target.y - p.y) <= p.ry
-  );
-
-  const rect = canvasContainer.getBoundingClientRect();
-  state.offsetX = rect.width / 2 - target.x * state.scale;
-  state.offsetY = rect.height / 2 - target.y * state.scale;
-  clampCamera();
-
-  for (let i = 0; i < 3; i++) {
-    state.ripples.push({
-      x: target.x,
-      y: target.y,
-      radius: 8 + i * 16,
-      maxRadius: 115,
-      alpha: 1,
-      color: '#339af0'
-    });
-  }
-
-  if (coveringProp) {
-    showToast(`🔍 ${target.name} bersembunyi! Ketuk objek penutup di area sorotan!`);
-  } else {
-    showToast(`🔍 Petunjuk: ${target.name}`);
-  }
-}
-
-function triggerTimeBoost() {
-  if (!state.isPlaying || state.selectedMode === 'relax') return;
-  if (profile.timeBoosts <= 0) {
-    showToast('⏳ Jam Pasir habis! Beli di Toko Lobby.', true);
-    return;
-  }
-  profile.timeBoosts--;
-  state.timeLeft += 30;
-  saveProfile();
-  updateTimerDisplay();
-  sfx.playHint();
-  showToast('⏳ Waktu bertambah +30 detik!');
-}
-
-function triggerRadar() {
-  if (!state.isPlaying) return;
-  if ((profile.radars || 0) <= 0) {
-    showToast('📡 Radar Kilat habis! Beli di Toko Lobby.', true);
-    return;
-  }
-  const unfound = state.activeLevel.items.filter((it) => !state.foundIds.has(it.id));
-  if (unfound.length === 0) return;
-
-  profile.radars--;
-  saveProfile();
-  sfx.playHint();
-
-  const targets = [...unfound].sort(() => Math.random() - 0.5).slice(0, 3);
-  targets.forEach((target) => {
-    for (let i = 0; i < 3; i++) {
-      state.ripples.push({
-        x: target.x,
-        y: target.y,
-        radius: 10 + i * 16,
-        maxRadius: 120,
-        alpha: 1,
-        color: '#845ef7'
-      });
-    }
-  });
-
-  showToast(`📡 Radar Kilat menyorot ${targets.length} benda tersembunyi!`);
-}
-
-function triggerShield() {
-  if (!state.isPlaying) return;
-  if (state.shieldActive) {
-    showToast('🛡️ Perisai sudah aktif untuk salah ketuk berikutnya!');
-    return;
-  }
-  if ((profile.shields || 0) <= 0) {
-    showToast('🛡️ Perisai habis! Beli di Toko Lobby.', true);
-    return;
-  }
-  profile.shields--;
-  state.shieldActive = true;
-  saveProfile();
-  sfx.playHint();
-  showToast('🛡️ Perisai Aktif! Salah ketuk berikutnya bebas penalti.');
-}
-
-// --- END STAGE ---
-function endLevel(isWin) {
-  state.isPlaying = false;
-  clearInterval(state.timerInterval);
-
-  const level = state.activeLevel;
-  const isTimed = state.selectedMode === 'timed';
-  const timeBonus = isWin && isTimed ? state.timeLeft * 10 : 0;
-  state.score += timeBonus;
-  document.getElementById('hudScore').textContent = state.score;
-
-  const diffMult = state.selectedDiff === 'hard' ? 1.5 : state.selectedDiff === 'medium' ? 1.25 : 1;
-  const magnetMult = isWin && state.magnetActive ? 2 : 1;
-  const coinsEarned = isWin
-    ? Math.round((70 + (isTimed ? Math.floor(state.timeLeft * 0.6) : 30)) * diffMult) * magnetMult
-    : 15;
-  profile.coins += coinsEarned;
-  profile.stats.totalCoinsEarned += coinsEarned;
-  profile.stats.monthlyCoinsEarned = (profile.stats.monthlyCoinsEarned || 0) + coinsEarned;
-
-  document.getElementById('resultIcon').textContent = isWin ? '🏆' : '⏰';
-  document.getElementById('resultTitle').textContent = isWin ? `Level ${level.levelNum} Selesai!` : 'Waktu Habis!';
-  document.getElementById('resultSubtitle').textContent = isWin
-    ? `Hebat! Semua benda di ${level.name} berhasil ditemukan!`
-    : 'Waktu habis! Ayo coba lagi atau gunakan Mode Santai.';
-
-  document.getElementById('resScore').textContent = state.score;
-  document.getElementById('resCoins').textContent = `+${coinsEarned} 🪙`;
-
-  if (isWin) {
-    sfx.playWin();
-    const earnedStars = !isTimed
-      ? 3
-      : state.timeLeft > level.timeLimit * 0.5
-        ? 3
-        : state.timeLeft > level.timeLimit * 0.2
-          ? 2
-          : 1;
-    const prevStars = profile.starsByDiff[state.selectedDiff][level.levelNum] || 0;
-    if (earnedStars > prevStars) {
-      profile.starsByDiff[state.selectedDiff][level.levelNum] = earnedStars;
-    }
-    profile.stats.dailyWins++;
-    profile.stats.weeklyWins++;
-    document.getElementById('resStars').textContent = '⭐'.repeat(earnedStars);
-
-    // Sinkronkan progres & prestasi ke Portal GameZone ID (GZI)
-    if (typeof syncGziPortalProgress === 'function') {
-      syncGziPortalProgress(level.levelNum, state.score);
-    }
-    if (typeof unlockGziAchievement === 'function') {
-      if (level.levelNum === 1) {
-        unlockGziAchievement('cari_yuk_first_win', 'Detektif Pemula Cari Yuk!', 'Menyelesaikan Level 1 di Cari Yuk!');
-      }
-      if (state.selectedDiff === 'hard') {
-        unlockGziAchievement('cari_yuk_hard_win', 'Mata Elang Jagoan', `Menyelesaikan Level ${level.levelNum} mode Jagoan!`);
-      }
-    }
-  } else {
-    sfx.playLose();
-    document.getElementById('resStars').textContent = '—';
-  }
-
-  saveProfile();
-
-  const nextBtn = document.getElementById('btnNextLevel');
-  if (level.levelNum < 100) {
-    nextBtn.textContent = `Lv.${level.levelNum + 1} →`;
-    nextBtn.onclick = () => {
-      resultOverlay.classList.add('hidden');
-      resultOverlay.classList.remove('flex');
-      startLevel(state.selectedDiff, level.levelNum + 1);
-    };
-  } else {
-    nextBtn.textContent = 'Selesai 100 Lv!';
-    nextBtn.onclick = () => openPortalLobby('lobby');
-  }
-
-  resultOverlay.classList.remove('hidden');
-  resultOverlay.classList.add('flex');
-}
-
-function resizeCanvas() {
-  const rect = canvasContainer.getBoundingClientRect();
-  if (rect.width === 0 || rect.height === 0) return;
-  const dpr = window.devicePixelRatio || 1;
-  canvas.width = rect.width * dpr;
-  canvas.height = rect.height * dpr;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  clampCamera();
-}
-
-// --- MAIN CARTOON RENDER LOOP ---
-function renderLoop() {
-  const rect = canvasContainer.getBoundingClientRect();
-  ctx.clearRect(0, 0, rect.width, rect.height);
-
-  if (!state.activeLevel) {
-    requestAnimationFrame(renderLoop);
-    return;
-  }
-
-  const nowSec = performance.now() * 0.001;
-  const level = state.activeLevel;
-
-  // Smoothly animate interactive props
-  (level.interactiveProps || []).forEach((prop) => {
-    const targetVal = state.openedProps.has(prop.id) ? 1 : 0;
-    const curVal = state.propAnim[prop.id] || 0;
-    state.propAnim[prop.id] = curVal + (targetVal - curVal) * 0.14;
-  });
-
-  ctx.save();
-  ctx.translate(state.offsetX, state.offsetY);
-  ctx.scale(state.scale, state.scale);
-
-  // 1. Draw Rich Lively Cartoon World Background
-  level.drawBackground(ctx, nowSec);
-
-  // 2. Draw Hidden Cartoon Items (underneath props!)
-  level.items.forEach((item) => {
-    const isFound = state.foundIds.has(item.id);
-    ctx.save();
-    ctx.translate(item.x, item.y);
-    if (item.rot) ctx.rotate(item.rot);
-    if (isFound) {
-      ctx.globalAlpha = 0.35;
-    }
-    if (CartoonItems[item.id]) {
-      CartoonItems[item.id](ctx, item.scale || 1, true);
-    }
-    ctx.restore();
-
-    if (isFound) {
-      ctx.save();
-      ctx.translate(item.x, item.y);
-      ctx.beginPath();
-      ctx.arc(0, 0, (item.r || 26) * 0.78, 0, Math.PI * 2);
-      ctx.strokeStyle = '#40c057';
-      ctx.lineWidth = 4;
-      ctx.stroke();
-      ctx.restore();
-    }
-  });
-
-  // 3. Draw Interactive Find-Out Props (on top of hidden items!)
-  (level.interactiveProps || []).forEach((prop) => {
-    const isOpen = state.openedProps.has(prop.id);
-    const anim = state.propAnim[prop.id] || 0;
-    prop.draw(ctx, isOpen, anim);
-  });
-
-  // 4. Cartoon Tap / Hint Ripples
-  for (let i = state.ripples.length - 1; i >= 0; i--) {
-    const rp = state.ripples[i];
-    rp.radius += 2.6;
-    rp.alpha -= 0.025;
-    if (rp.alpha <= 0 || rp.radius >= rp.maxRadius) {
-      state.ripples.splice(i, 1);
-      continue;
-    }
-    ctx.save();
-    ctx.globalAlpha = Math.max(0, rp.alpha);
-    ctx.strokeStyle = rp.color;
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.arc(rp.x, rp.y, rp.radius, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  // 5. Cartoon Confetti Particles
-  for (let i = state.particles.length - 1; i >= 0; i--) {
-    const p = state.particles[i];
-    p.x += p.vx;
-    p.y += p.vy;
-    p.vy += 0.14;
-    p.alpha -= 0.025;
-    if (p.alpha <= 0) {
-      state.particles.splice(i, 1);
-      continue;
-    }
-    ctx.save();
-    ctx.globalAlpha = Math.max(0, p.alpha);
-    ctx.fillStyle = p.color;
-    ctx.strokeStyle = INK;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  // 6. Floating Cartoon Score Popups
-  for (let i = state.floatingTexts.length - 1; i >= 0; i--) {
-    const ft = state.floatingTexts[i];
-    ft.y += ft.vy;
-    ft.alpha -= 0.022;
-    if (ft.alpha <= 0) {
-      state.floatingTexts.splice(i, 1);
-      continue;
-    }
-    ctx.save();
-    ctx.globalAlpha = Math.max(0, ft.alpha);
-    ctx.font = 'bold 22px Fredoka, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.lineWidth = 4;
-    ctx.strokeStyle = INK;
-    ctx.strokeText(ft.text, ft.x, ft.y);
-    ctx.fillStyle = ft.color;
-    ctx.fillText(ft.text, ft.x, ft.y);
-    ctx.restore();
-  }
-
-  // Crisp Cartoon Frame Border around World
-  ctx.strokeStyle = INK;
-  ctx.lineWidth = 6;
-  ctx.strokeRect(0, 0, WORLD_W, WORLD_H);
-
-  ctx.restore();
-
-  // 6. Screen-Space Flying Found Items (Find-Out tray animation!)
-  for (let i = state.flyingItems.length - 1; i >= 0; i--) {
-    const fi = state.flyingItems[i];
-    fi.progress += 0.042;
-    if (fi.progress >= 1) {
-      state.flyingItems.splice(i, 1);
-      continue;
-    }
-    const t = fi.progress;
-    const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-    const curX = fi.sx + (fi.ex - fi.sx) * ease;
-    const arcLift = Math.sin(t * Math.PI) * 95;
-    const curY = fi.sy + (fi.ey - fi.sy) * ease - arcLift;
-    const popScale = 1 + Math.sin(t * Math.PI) * 0.75;
-
-    ctx.save();
-    ctx.translate(curX, curY);
-    // Glowing star badge behind flying item
-    ctx.beginPath();
-    ctx.arc(0, 0, 26 * popScale, 0, Math.PI * 2);
-    fillStroke(ctx, '#ffe066', INK, 3);
-    if (CartoonItems[fi.id]) {
-      CartoonItems[fi.id](ctx, 1.15 * popScale, false);
-    }
-    ctx.restore();
-  }
-
-  requestAnimationFrame(renderLoop);
-}
-
-// --- POINTER & TOUCH INTERACTION ---
-canvas.addEventListener('mousedown', (e) => {
-  state.isDragging = true;
-  state.hasMoved = false;
-  state.dragStartX = e.clientX - state.offsetX;
-  state.dragStartY = e.clientY - state.offsetY;
+document.getElementById('btnTargetScrollLeft')?.addEventListener('click', () => {
+  targetListEl.scrollBy({ left: -240, behavior: 'smooth' });
 });
 
-window.addEventListener('mousemove', (e) => {
-  if (!state.isDragging) return;
-  const nx = e.clientX - state.dragStartX;
-  const ny = e.clientY - state.dragStartY;
-  if (Math.hypot(nx - state.offsetX, ny - state.offsetY) > 5) {
-    state.hasMoved = true;
-  }
-  state.offsetX = nx;
-  state.offsetY = ny;
-  clampCamera();
+document.getElementById('btnTargetScrollRight')?.addEventListener('click', () => {
+  targetListEl.scrollBy({ left: 240, behavior: 'smooth' });
 });
 
-window.addEventListener('mouseup', (e) => {
-  if (state.isDragging && !state.hasMoved && e.target === canvas) {
-    handleSceneClick(e.clientX, e.clientY);
-  }
-  state.isDragging = false;
+targetListEl.addEventListener('scroll', updateTargetTrayNav, { passive: true });
+window.addEventListener('resize', updateTargetTrayNav);
+
+targetListEl.addEventListener('mousedown', (e) => {
+  isTrayDragging = true;
+  targetListEl.classList.remove('scroll-smooth');
+  trayStartX = e.pageX - targetListEl.offsetLeft;
+  trayStartScrollLeft = targetListEl.scrollLeft;
 });
 
-canvas.addEventListener('wheel', (e) => {
+window.addEventListener('mouseup', () => {
+  if (!isTrayDragging) return;
+  isTrayDragging = false;
+  targetListEl.classList.add('scroll-smooth');
+});
+
+targetListEl.addEventListener('mousemove', (e) => {
+  if (!isTrayDragging) return;
   e.preventDefault();
-  const rect = canvasContainer.getBoundingClientRect();
-  const factor = e.deltaY < 0 ? 1.15 : 0.87;
-  zoomAt(factor, e.clientX - rect.left, e.clientY - rect.top);
+  const x = e.pageX - targetListEl.offsetLeft;
+  const walk = (x - trayStartX) * 1.4;
+  targetListEl.scrollLeft = trayStartScrollLeft - walk;
+});
+
+targetListEl.addEventListener('wheel', (e) => {
+  if (targetListEl.scrollWidth > targetListEl.clientWidth) {
+    e.preventDefault();
+    targetListEl.scrollLeft += e.deltaY !== 0 ? e.deltaY : e.deltaX;
+  }
 }, { passive: false });
 
 let initialPinchDist = null;
@@ -4035,6 +3700,522 @@ canvas.addEventListener('touchend', (e) => {
   state.isDragging = false;
   if (e.touches.length < 2) initialPinchDist = null;
 });
+
+// --- CANVAS MOUSE CONTROLS (PAN, ZOOM & CLICK) ---
+canvas.addEventListener('mousedown', (e) => {
+  if (e.button !== 0) return;
+  state.isDragging = true;
+  state.hasMoved = false;
+  state.dragStartX = e.clientX - state.offsetX;
+  state.dragStartY = e.clientY - state.offsetY;
+});
+
+window.addEventListener('mousemove', (e) => {
+  if (!state.isDragging) return;
+  const nx = e.clientX - state.dragStartX;
+  const ny = e.clientY - state.dragStartY;
+  if (Math.hypot(nx - state.offsetX, ny - state.offsetY) > 5) {
+    state.hasMoved = true;
+  }
+  state.offsetX = nx;
+  state.offsetY = ny;
+  clampCamera();
+});
+
+window.addEventListener('mouseup', (e) => {
+  if (!state.isDragging) return;
+  if (!state.hasMoved && e.target === canvas) {
+    handleSceneClick(e.clientX, e.clientY);
+  }
+  state.isDragging = false;
+});
+
+canvas.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  const rect = canvasContainer.getBoundingClientRect();
+  const mx = e.clientX - rect.left;
+  const my = e.clientY - rect.top;
+  const factor = e.deltaY < 0 ? 1.14 : 0.88;
+  zoomAt(factor, mx, my);
+}, { passive: false });
+
+// --- IN-GAME TOAST & EFFECTS ---
+let gameToastTimer = null;
+function showToast(msg, isBad = false) {
+  if (!toastBanner) return;
+  toastBanner.textContent = msg;
+  toastBanner.className = `pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold transition-opacity duration-200 z-20 whitespace-nowrap ${
+    isBad ? 'toon-pill bg-rose-100 text-rose-700' : 'toon-yellow text-[#2b1d16]'
+  }`;
+  toastBanner.style.opacity = '1';
+  clearTimeout(gameToastTimer);
+  gameToastTimer = setTimeout(() => {
+    toastBanner.style.opacity = '0';
+  }, 1500);
+}
+
+function spawnConfettiBurst(wx, wy, count = 18) {
+  const colors = ['#ffd43b', '#ff6b6b', '#51cf66', '#4dabf7', '#f06595', '#9775fa'];
+  for (let i = 0; i < count; i++) {
+    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+    const speed = 2.2 + Math.random() * 4.5;
+    state.particles.push({
+      x: wx,
+      y: wy,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 1.5,
+      size: 5 + Math.random() * 5,
+      color: colors[i % colors.length],
+      life: 1
+    });
+  }
+}
+
+function addFloatingText(wx, wy, text, color = '#2b1d16') {
+  state.floatingTexts.push({
+    x: wx,
+    y: wy,
+    text,
+    color,
+    life: 1
+  });
+}
+
+// --- SCENE INTERACTION & HIT DETECTION ---
+function handleSceneClick(clientX, clientY) {
+  if (!state.isPlaying || !state.activeLevel) return;
+  const rect = canvas.getBoundingClientRect();
+  const sx = clientX - rect.left;
+  const sy = clientY - rect.top;
+  const wx = (sx - state.offsetX) / state.scale;
+  const wy = (sy - state.offsetY) / state.scale;
+
+  const level = state.activeLevel;
+
+  // 1. Cek apakah pemain mengetuk properti interaktif (keranjang, semak, pintu, kulkas, dll.)
+  for (const prop of level.interactiveProps || []) {
+    if (!state.openedProps.has(prop.id)) {
+      const dx = (wx - prop.x) / (prop.rx || 50);
+      const dy = (wy - prop.y) / (prop.ry || 45);
+      if (dx * dx + dy * dy <= 1.15) {
+        state.openedProps.add(prop.id);
+        sfx.playPop(580, 'triangle', 0.18, 0.18);
+        showToast('✨ Terbuka!');
+        spawnConfettiBurst(prop.x, prop.y, 10);
+        return;
+      }
+    }
+  }
+
+  // 2. Cek apakah mengenai salah satu benda tersembunyi yang belum ditemukan
+  let hitItem = null;
+  let bestDist = Infinity;
+  for (const item of level.items) {
+    if (state.foundIds.has(item.id)) continue;
+    const dist = Math.hypot(wx - item.x, wy - item.y);
+    const hitRadius = (item.r || 30) * 1.25;
+    if (dist <= hitRadius && dist < bestDist) {
+      bestDist = dist;
+      hitItem = item;
+    }
+  }
+
+  if (hitItem) {
+    state.foundIds.add(hitItem.id);
+    const now = Date.now();
+    if (now - state.lastFoundTime < 4500) {
+      state.combo++;
+    } else {
+      state.combo = 1;
+    }
+    state.lastFoundTime = now;
+
+    const pts = 100 + (state.combo - 1) * 25;
+    state.score += pts;
+    document.getElementById('hudScore').textContent = state.score;
+    document.getElementById('foundCount').textContent = state.foundIds.size;
+
+    // Update statistik prestasi
+    profile.stats.dailyFound = (profile.stats.dailyFound || 0) + 1;
+    profile.stats.weeklyFound = (profile.stats.weeklyFound || 0) + 1;
+    profile.stats.monthlyFound = (profile.stats.monthlyFound || 0) + 1;
+    profile.stats.dailyMaxCombo = Math.max(profile.stats.dailyMaxCombo || 0, state.combo);
+    saveProfile();
+
+    sfx.playFound(state.combo);
+    spawnConfettiBurst(hitItem.x, hitItem.y, 20);
+    addFloatingText(hitItem.x, hitItem.y - 18, state.combo > 1 ? `+${pts} (Kombo x${state.combo}!)` : `+${pts}`, '#2b8a3e');
+    showToast(`🎉 Ketemu: ${hitItem.name}!`);
+
+    // Animasi benda meluncur ke kartu target di bawah
+    const targetCard = targetListEl.querySelector(`[data-item-id="${hitItem.id}"]`);
+    let endScreenX = rect.width / 2;
+    let endScreenY = rect.height + 36;
+    if (targetCard) {
+      targetCard.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      const cardRect = targetCard.getBoundingClientRect();
+      endScreenX = cardRect.left - rect.left + cardRect.width / 2;
+      endScreenY = cardRect.top - rect.top + cardRect.height / 2;
+    }
+    state.flyingItems.push({
+      item: hitItem,
+      startX: sx,
+      startY: sy,
+      endX: endScreenX,
+      endY: endScreenY,
+      t: 0
+    });
+
+    renderTargetCards();
+
+    if (state.foundIds.size >= level.items.length) {
+      setTimeout(() => endLevel(true), 520);
+    }
+    return;
+  }
+
+  // 3. Salah ketuk (bukan benda target)
+  state.combo = 0;
+  state.ripples.push({ x: wx, y: wy, r: 8, maxR: 48, color: '#fa5252', life: 1 });
+
+  if (state.shieldActive) {
+    state.shieldActive = false;
+    document.getElementById('shieldBadge').textContent = profile.shields || 0;
+    sfx.playPop(440, 'sine', 0.14);
+    showToast('🛡️ Perisai menahan penalti!');
+    return;
+  }
+
+  sfx.playWrong();
+  canvasContainer.classList.remove('shake');
+  void canvasContainer.offsetWidth;
+  canvasContainer.classList.add('shake');
+
+  if (state.selectedMode === 'timed') {
+    state.timeLeft = Math.max(0, state.timeLeft - 5);
+    updateTimerDisplay();
+    addFloatingText(wx, wy - 12, '-5 Detik!', '#e03131');
+    showToast('❌ Salah ketuk! -5 detik', true);
+    if (state.timeLeft <= 0) {
+      endLevel(false);
+    }
+  } else {
+    showToast('❌ Bukan di situ, coba cari lagi!', true);
+  }
+}
+
+// --- POWER-UP TOOLS ---
+function triggerHint() {
+  if (!state.isPlaying || !state.activeLevel) return;
+  if ((profile.hints || 0) <= 0) {
+    sfx.playWrong();
+    showToast('❌ Kaca Pembesar habis! Beli di Toko.', true);
+    return;
+  }
+  const unfound = state.activeLevel.items.filter((it) => !state.foundIds.has(it.id));
+  if (unfound.length === 0) return;
+
+  profile.hints--;
+  saveProfile();
+  sfx.playHint();
+
+  const target = unfound[0];
+  const rect = canvasContainer.getBoundingClientRect();
+  state.offsetX = rect.width / 2 - target.x * state.scale;
+  state.offsetY = rect.height / 2 - target.y * state.scale;
+  clampCamera();
+
+  state.ripples.push({ x: target.x, y: target.y, r: 10, maxR: 95, color: '#fcc419', life: 1.6, pulse: true });
+  showToast(`🔍 Petunjuk: ${target.name}`);
+}
+
+function triggerTimeBoost() {
+  if (!state.isPlaying || state.selectedMode !== 'timed') return;
+  if ((profile.timeBoosts || 0) <= 0) {
+    sfx.playWrong();
+    showToast('❌ Jam Pasir habis! Beli di Toko.', true);
+    return;
+  }
+  profile.timeBoosts--;
+  saveProfile();
+  state.timeLeft += 30;
+  updateTimerDisplay();
+  sfx.playHint();
+  showToast('⏳ Waktu bertambah +30 detik!');
+}
+
+function triggerRadar() {
+  if (!state.isPlaying || !state.activeLevel) return;
+  if ((profile.radars || 0) <= 0) {
+    sfx.playWrong();
+    showToast('❌ Radar Kilat habis! Beli di Toko.', true);
+    return;
+  }
+  const unfound = state.activeLevel.items.filter((it) => !state.foundIds.has(it.id));
+  if (unfound.length === 0) return;
+
+  profile.radars--;
+  saveProfile();
+  sfx.playHint();
+
+  const targets = unfound.slice(0, 3);
+  targets.forEach((t) => {
+    state.ripples.push({ x: t.x, y: t.y, r: 12, maxR: 90, color: '#9775fa', life: 1.8, pulse: true });
+  });
+  showToast(`📡 Radar menyorot ${targets.length} benda!`);
+}
+
+function triggerShield() {
+  if (!state.isPlaying) return;
+  if (state.shieldActive) {
+    showToast('🛡️ Perisai sudah aktif!');
+    return;
+  }
+  if ((profile.shields || 0) <= 0) {
+    sfx.playWrong();
+    showToast('❌ Perisai habis! Beli di Toko.', true);
+    return;
+  }
+  profile.shields--;
+  state.shieldActive = true;
+  saveProfile();
+  sfx.playHint();
+  showToast('🛡️ Perisai Anti-Penalti Aktif!');
+}
+
+// --- END STAGE / RESULT MODAL ---
+function endLevel(isWin) {
+  if (!state.isPlaying) return;
+  state.isPlaying = false;
+  clearInterval(state.timerInterval);
+
+  const iconEl = document.getElementById('resultIcon');
+  const titleEl = document.getElementById('resultTitle');
+  const subEl = document.getElementById('resultSubtitle');
+  const resScoreEl = document.getElementById('resScore');
+  const resCoinsEl = document.getElementById('resCoins');
+  const resStarsEl = document.getElementById('resStars');
+  const btnNext = document.getElementById('btnNextLevel');
+
+  if (isWin) {
+    sfx.playWin();
+    const timeBonus = state.selectedMode === 'timed' ? state.timeLeft * 5 : 150;
+    const finalScore = state.score + timeBonus;
+    state.score = finalScore;
+    document.getElementById('hudScore').textContent = finalScore;
+
+    const ratio = state.selectedMode === 'timed' ? state.timeLeft / state.activeLevel.timeLimit : 1;
+    const stars = ratio >= 0.45 ? 3 : ratio >= 0.2 ? 2 : 1;
+
+    const baseCoins = 60 + state.currentLevelNum * 5 + stars * 15;
+    const earnedCoins = state.magnetActive ? baseCoins * 2 : baseCoins;
+
+    profile.coins += earnedCoins;
+    profile.stats.totalCoinsEarned = (profile.stats.totalCoinsEarned || 0) + earnedCoins;
+    profile.stats.monthlyCoinsEarned = (profile.stats.monthlyCoinsEarned || 0) + earnedCoins;
+    profile.stats.dailyWins = (profile.stats.dailyWins || 0) + 1;
+    profile.stats.weeklyWins = (profile.stats.weeklyWins || 0) + 1;
+
+    const prevStars = profile.starsByDiff[state.selectedDiff][state.currentLevelNum] || 0;
+    if (stars > prevStars) {
+      profile.starsByDiff[state.selectedDiff][state.currentLevelNum] = stars;
+    }
+
+    if (typeof unlockGziAchievement === 'function') {
+      if (state.currentLevelNum === 1) {
+        unlockGziAchievement('cari_yuk_first_win', 'Petualang Pemula', 'Menyelesaikan Level 1 Cari Yuk!');
+      }
+      if (state.selectedDiff === 'hard') {
+        unlockGziAchievement('cari_yuk_hard_win', 'Detektif Jagoan', 'Menaklukkan stage tingkat Jagoan!');
+      }
+    }
+
+    saveProfile();
+    if (typeof syncGziPortalProgress === 'function') {
+      syncGziPortalProgress(Math.min(100, state.currentLevelNum + 1), finalScore);
+    }
+
+    iconEl.textContent = '🏆';
+    titleEl.textContent = 'Luar Biasa!';
+    subEl.textContent = `Semua ${state.activeLevel.items.length} benda berhasil ditemukan!`;
+    resScoreEl.textContent = finalScore;
+    resCoinsEl.textContent = `+${earnedCoins} 🪙`;
+    resStarsEl.textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+
+    btnNext.classList.remove('hidden');
+    btnNext.onclick = () => {
+      resultOverlay.classList.add('hidden');
+      resultOverlay.classList.remove('flex');
+      const nextLv = state.currentLevelNum < 100 ? state.currentLevelNum + 1 : 1;
+      startLevel(state.selectedDiff, nextLv);
+    };
+  } else {
+    sfx.playLose();
+    iconEl.textContent = '⏰';
+    titleEl.textContent = 'Waktu Habis!';
+    subEl.textContent = `Kamu menemukan ${state.foundIds.size} dari ${state.activeLevel.items.length} benda.`;
+    resScoreEl.textContent = state.score;
+    resCoinsEl.textContent = '+0 🪙';
+    resStarsEl.textContent = '☆☆☆';
+    btnNext.classList.add('hidden');
+  }
+
+  resultOverlay.classList.remove('hidden');
+  resultOverlay.classList.add('flex');
+}
+
+// --- CANVAS RESIZE & MAIN RENDER LOOP ---
+function resizeCanvas() {
+  if (!canvas || !canvasContainer) return;
+  const rect = canvasContainer.getBoundingClientRect();
+  if (rect.width <= 0 || rect.height <= 0) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(rect.width * dpr);
+  canvas.height = Math.round(rect.height * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  clampCamera();
+}
+
+let lastFrameTime = performance.now();
+function renderLoop(now = performance.now()) {
+  const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+  lastFrameTime = now;
+  const timeSec = now / 1000;
+
+  if (state.activeLevel && !canvasContainer.classList.contains('hidden')) {
+    const rect = canvasContainer.getBoundingClientRect();
+    ctx.clearRect(0, 0, rect.width, rect.height);
+
+    ctx.save();
+    ctx.translate(state.offsetX, state.offsetY);
+    ctx.scale(state.scale, state.scale);
+
+    // 1. Gambar Latar Belakang Adegan
+    state.activeLevel.drawBackground(ctx, timeSec);
+
+    // 2. Gambar Benda Tersembunyi yang belum ditemukan
+    for (const item of state.activeLevel.items) {
+      if (state.foundIds.has(item.id)) continue;
+      // Jika item dipotong langsung dari latar AI (isNativeFromBg), gambarnya sudah menyatu di latar!
+      if (item.isNativeFromBg) continue;
+
+      ctx.save();
+      ctx.translate(item.x, item.y);
+      if (item.rot) ctx.rotate(item.rot);
+      if (CartoonItems[item.id]) {
+        CartoonItems[item.id](ctx, item.scale || 1, true);
+      }
+      ctx.restore();
+    }
+
+    // 3. Gambar Properti Interaktif Penutup (animasi buka/geser)
+    for (const prop of state.activeLevel.interactiveProps || []) {
+      const isOpen = state.openedProps.has(prop.id);
+      const targetAnim = isOpen ? 1 : 0;
+      const curAnim = state.propAnim[prop.id] || 0;
+      state.propAnim[prop.id] = curAnim + (targetAnim - curAnim) * Math.min(1, dt * 10);
+      prop.draw(ctx, isOpen, state.propAnim[prop.id]);
+    }
+
+    // 4. Gambar Efek Ripple / Petunjuk / Radar
+    for (let i = state.ripples.length - 1; i >= 0; i--) {
+      const rp = state.ripples[i];
+      rp.life -= dt * (rp.pulse ? 0.45 : 1.8);
+      if (rp.life <= 0) {
+        state.ripples.splice(i, 1);
+        continue;
+      }
+      const progress = rp.pulse ? (Math.sin(timeSec * 8) * 0.5 + 0.5) : (1 - rp.life);
+      const radius = rp.r + (rp.maxR - rp.r) * progress;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(rp.x, rp.y, radius, 0, Math.PI * 2);
+      ctx.strokeStyle = rp.color || '#fcc419';
+      ctx.lineWidth = rp.pulse ? 5 : 3.5;
+      ctx.globalAlpha = Math.min(1, rp.life);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 5. Gambar Partikel Konfeti
+    for (let i = state.particles.length - 1; i >= 0; i--) {
+      const p = state.particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.16;
+      p.life -= dt * 1.4;
+      if (p.life <= 0) {
+        state.particles.splice(i, 1);
+        continue;
+      }
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = p.color;
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size * 0.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 6. Gambar Teks Mengambang (+100, Kombo, dll.)
+    for (let i = state.floatingTexts.length - 1; i >= 0; i--) {
+      const ft = state.floatingTexts[i];
+      ft.y -= dt * 36;
+      ft.life -= dt * 1.1;
+      if (ft.life <= 0) {
+        state.floatingTexts.splice(i, 1);
+        continue;
+      }
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, ft.life);
+      ctx.font = 'bold 20px Fredoka, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 5;
+      ctx.strokeText(ft.text, ft.x, ft.y);
+      ctx.fillStyle = ft.color;
+      ctx.fillText(ft.text, ft.x, ft.y);
+      ctx.restore();
+    }
+
+    ctx.restore();
+
+    // 7. Animasi Item Meluncur ke Baki Bawah (Screen Space)
+    for (let i = state.flyingItems.length - 1; i >= 0; i--) {
+      const fi = state.flyingItems[i];
+      fi.t += dt * 2.6;
+      if (fi.t >= 1) {
+        state.flyingItems.splice(i, 1);
+        continue;
+      }
+      const ease = 1 - Math.pow(1 - fi.t, 3);
+      const cx = fi.startX + (fi.endX - fi.startX) * ease;
+      const cy = fi.startY + (fi.endY - fi.startY) * ease - Math.sin(fi.t * Math.PI) * 70;
+      const sc = 1.25 - 0.55 * ease;
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(sc, sc);
+      if (fi.item.cropUrl) {
+        const cImg = getLoadedAsset(fi.item.cropUrl);
+        if (cImg) {
+          ctx.beginPath();
+          ctx.roundRect(-22, -22, 44, 44, 10);
+          fillStroke(ctx, '#ffffff', INK, 3);
+          ctx.drawImage(cImg, -19, -19, 38, 38);
+        }
+      } else if (CartoonItems[fi.item.id]) {
+        CartoonItems[fi.item.id](ctx, 1.1, false);
+      }
+      ctx.restore();
+    }
+  }
+
+  requestAnimationFrame(renderLoop);
+}
 
 // --- UI BUTTON EVENTS ---
 document.getElementById('btnZoomIn').onclick = () => zoomAt(1.25);
@@ -4132,6 +4313,8 @@ const CUSTOM_ASSETS = {
     'Kamar Mainan Berantakan': '',
     'Dapur Koki Lucu': ''
   },
+  // Objek hasil deteksi AI langsung dari gambar latar (koordinat & potongan ikon)
+  detectedItems: {},
   // Objek interaktif penutup (propId: closed & opened)
   props: {
     coolerBox: { closed: '', opened: '' },
@@ -4276,26 +4459,19 @@ window.setCustomGameAssets = function (newAssets = {}) {
 const ASSET_DB_NAME = 'CariYukAssetDB';
 const ASSET_STORE_NAME = 'customAssets';
 let isGeneratingAsset = false;
+let cancelBatchGeneration = false;
 let selectedStudioBgName = WORLD_THEMES[0].name;
-let studioShowAllItems = false;
 let studioBgFilter = 'all'; // 'all' | 'default' | 'slots'
-const CUSTOM_SLOT_NAMES = {}; // Menyimpan nama kustom admin untuk 200 slot tambahan
-
-function getItemsForBackground(themeName) {
-  const idx = WORLD_THEMES.findIndex((t) => t.name === themeName);
-  const safeIdx = idx >= 0 ? idx : 0;
-  const rng = seededRandom(5000 + safeIdx * 41);
-  const pool = [...ITEM_CATALOG];
-  for (let i = pool.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1));
-    [pool[i], pool[j]] = [pool[j], pool[i]];
-  }
-  return pool.slice(0, 10);
-}
+let studioBgQuery = '';
+let studioItemsFilterMode = 'bg'; // 'bg' | 'all'
+let studioGeminiApiKey = localStorage.getItem('cari_yuk_gemini_key') || '';
 
 function openAssetDB() {
   return new Promise((resolve, reject) => {
-    if (!window.indexedDB) return reject(new Error('IndexedDB tidak didukung'));
+    if (!window.indexedDB) {
+      reject(new Error('IndexedDB tidak didukung'));
+      return;
+    }
     const req = indexedDB.open(ASSET_DB_NAME, 1);
     req.onupgradeneeded = () => {
       const db = req.result;
@@ -4309,288 +4485,349 @@ function openAssetDB() {
 }
 
 async function saveStoredCustomAssets() {
+  const customTitles = {};
+  WORLD_THEMES.forEach((t) => {
+    if (t.displayName) customTitles[t.name] = t.displayName;
+  });
+
+  const payload = {
+    backgrounds: CUSTOM_ASSETS.backgrounds,
+    items: CUSTOM_ASSETS.items,
+    detectedItems: CUSTOM_ASSETS.detectedItems,
+    customTitles
+  };
+
   try {
     const db = await openAssetDB();
-    const tx = db.transaction(ASSET_STORE_NAME, 'readwrite');
-    tx.objectStore(ASSET_STORE_NAME).put({
-      lockedByAdmin: true,
-      updatedAt: Date.now(),
-      backgrounds: { ...CUSTOM_ASSETS.backgrounds },
-      items: { ...CUSTOM_ASSETS.items },
-      slotNames: { ...CUSTOM_SLOT_NAMES }
-    }, 'permanent_admin_bundle');
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(ASSET_STORE_NAME, 'readwrite');
+      tx.objectStore(ASSET_STORE_NAME).put(payload, 'permanent_assets_v2');
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
   } catch (e) {
-    // Abaikan jika mode privat browser memblokir IndexedDB
+    try {
+      localStorage.setItem('cari_yuk_custom_assets_v1', JSON.stringify(payload));
+    } catch (err) {}
   }
 }
 
 async function loadStoredCustomAssets() {
   try {
-    const db = await openAssetDB();
-    const tx = db.transaction(ASSET_STORE_NAME, 'readonly');
-    const req = tx.objectStore(ASSET_STORE_NAME).get('permanent_admin_bundle');
-    req.onsuccess = () => {
-      const parsed = req.result;
-      if (!parsed) return;
-      if (parsed.slotNames) {
-        Object.assign(CUSTOM_SLOT_NAMES, parsed.slotNames);
+    let data = null;
+    try {
+      const db = await openAssetDB();
+      data = await new Promise((resolve, reject) => {
+        const tx = db.transaction(ASSET_STORE_NAME, 'readonly');
+        const req = tx.objectStore(ASSET_STORE_NAME).get('permanent_assets_v2');
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    } catch (e) {}
+
+    if (!data) {
+      const raw = localStorage.getItem('cari_yuk_custom_assets_v1');
+      if (raw) data = JSON.parse(raw);
+    }
+
+    if (data) {
+      if (data.backgrounds) Object.assign(CUSTOM_ASSETS.backgrounds, data.backgrounds);
+      if (data.items) Object.assign(CUSTOM_ASSETS.items, data.items);
+      if (data.detectedItems) Object.assign(CUSTOM_ASSETS.detectedItems, data.detectedItems);
+      if (data.customTitles) {
         WORLD_THEMES.forEach((t) => {
-          if (CUSTOM_SLOT_NAMES[t.name]) {
-            t.displayName = CUSTOM_SLOT_NAMES[t.name];
-          }
+          if (data.customTitles[t.name]) t.displayName = data.customTitles[t.name];
         });
       }
-      if (parsed.backgrounds) Object.assign(CUSTOM_ASSETS.backgrounds, parsed.backgrounds);
-      if (parsed.items) Object.assign(CUSTOM_ASSETS.items, parsed.items);
-      if (!document.getElementById('tabContentStudio')?.classList.contains('hidden')) {
-        renderAssetStudio();
-      }
-    };
+      Object.values(CUSTOM_ASSETS.backgrounds).forEach((u) => getLoadedAsset(u));
+      Object.values(CUSTOM_ASSETS.items).forEach((u) => getLoadedAsset(u));
+      Object.values(CUSTOM_ASSETS.detectedItems).forEach((arr) => {
+        if (Array.isArray(arr)) arr.forEach((d) => getLoadedAsset(d.cropUrl));
+      });
+    }
   } catch (e) {}
 }
-loadStoredCustomAssets();
 
-function setStudioLoading(loading, text = '') {
+function setStudioLoading(loading, text = '', showCancel = false) {
   isGeneratingAsset = loading;
   const box = document.getElementById('studioStatusBox');
   const txt = document.getElementById('studioStatusText');
+  const cancelBtn = document.getElementById('btnCancelBatchGen');
   if (!box || !txt) return;
   if (loading) {
     txt.textContent = text;
     box.classList.remove('hidden');
+    if (cancelBtn) cancelBtn.classList.toggle('hidden', !showCancel);
   } else {
     box.classList.add('hidden');
+    if (cancelBtn) cancelBtn.classList.add('hidden');
   }
 }
 
-function makeWhiteTransparent(dataUrl) {
-  return new Promise((resolve) => {
-    const img = new Image();
-    img.onload = () => {
-      const c = document.createElement('canvas');
-      c.width = img.width;
-      c.height = img.height;
-      const cx = c.getContext('2d');
-      cx.drawImage(img, 0, 0);
-      const imgData = cx.getImageData(0, 0, c.width, c.height);
-      const d = imgData.data;
-      for (let i = 0; i < d.length; i += 4) {
-        if (d[i] > 238 && d[i + 1] > 238 && d[i + 2] > 238) {
-          d[i + 3] = 0;
-        }
-      }
-      cx.putImageData(imgData, 0, 0);
-      resolve(c.toDataURL('image/png'));
+function fileToResizedDataURL(file, maxW, maxH, mimeType = 'image/png', quality = 0.9) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        const ratio = Math.min(maxW / img.width, maxH / img.height, 1);
+        c.width = Math.round(img.width * ratio);
+        c.height = Math.round(img.height * ratio);
+        const cctx = c.getContext('2d');
+        cctx.drawImage(img, 0, 0, c.width, c.height);
+        resolve(c.toDataURL(mimeType, quality));
+      };
+      img.onerror = reject;
+      img.src = reader.result;
     };
-    img.onerror = () => resolve(dataUrl);
-    img.src = dataUrl;
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
   });
 }
 
-async function generateCartoonImageAI(prompt, isBackground = true) {
-  const apiKey = "";
-  const model = 'gemini-3.1-flash-image';
-  const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-
-  if (apiKey) {
-    const payload = {
-      contents: [{ role: 'user', parts: [{ text: prompt }] }],
-      generationConfig: {
-        responseModalities: ['IMAGE'],
-        imageConfig: { aspectRatio: isBackground ? '16:9' : '1:1' }
-      }
-    };
-
-    let delay = 1200;
-    for (let attempt = 0; attempt < 2; attempt++) {
-      try {
-        const res = await fetch(apiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const result = await res.json();
-        const part = result?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData);
-        if (part && part.inlineData?.data) {
-          const rawUrl = `data:${part.inlineData.mimeType || 'image/png'};base64,${part.inlineData.data}`;
-          return isBackground ? rawUrl : await makeWhiteTransparent(rawUrl);
-        }
-      } catch (err) {
-        if (attempt === 1) break;
-        await new Promise((r) => setTimeout(r, delay));
-        delay *= 2;
-      }
-    }
-  }
-
-  // Fallback Generator Ilustrasi Kartun Lokal agar selalu berhasil di Portal GZI
-  await new Promise((r) => setTimeout(r, 220));
-  let hash = 2166136261;
-  for (let i = 0; i < prompt.length; i++) {
-    hash ^= prompt.charCodeAt(i);
-    hash = Math.imul(hash, 16777619);
-  }
-  const seed = Math.abs(hash) + (Date.now() % 997);
-  const rng = seededRandom(seed);
+// Fallback Vector Renderer apabila API eksternal tidak mengembalikan gambar
+function renderLocalFallbackIllustration(prompt, isBackground = true) {
+  const c = document.createElement('canvas');
+  c.width = isBackground ? 1400 : 128;
+  c.height = isBackground ? 850 : 128;
+  const fctx = c.getContext('2d');
 
   if (isBackground) {
-    const c = document.createElement('canvas');
-    c.width = WORLD_W;
-    c.height = WORLD_H;
-    const g = c.getContext('2d');
-    const titleMatch = prompt.match(/of "([^"]+)"/);
-    const sceneTitle = titleMatch ? titleMatch[1] : 'Pemandangan Kartun';
-    const procTheme = createProceduralTheme(Math.floor(rng() * 100) + 1, sceneTitle);
-    procTheme.drawBackground(g, rng() * 10);
+    const cleanName = prompt.replace(/^.*?"([^"]+)".*$/, '$1');
+    const matchedTheme = WORLD_THEMES.find(
+      (t) => t.name === cleanName || t.displayName === cleanName
+    );
+    const seedIdx = matchedTheme ? WORLD_THEMES.indexOf(matchedTheme) : Math.floor(Math.random() * 100);
+    const proc = createProceduralTheme(seedIdx + 17, cleanName || 'Adegan Kartun');
+    proc.drawBackground(fctx, 0.5);
 
-    // Tambahan detail dekorasi kartun unik di latar
-    const decoKeys = Object.keys(CartoonItems);
-    for (let i = 0; i < 6; i++) {
-      const dx = 140 + rng() * (WORLD_W - 280);
-      const dy = 480 + rng() * 290;
-      const dKey = decoKeys[Math.floor(rng() * decoKeys.length)];
-      g.save();
-      g.translate(dx, dy);
-      g.globalAlpha = 0.85;
-      if (CartoonItems[dKey]) CartoonItems[dKey](g, 0.72, true);
-      g.restore();
+    const rng = seededRandom(4400 + seedIdx * 79);
+    for (let i = 0; i < 14; i++) {
+      const key = ITEM_CATALOG[Math.floor(rng() * ITEM_CATALOG.length)].id;
+      const px = 110 + rng() * (WORLD_W - 220);
+      const py = 170 + rng() * (WORLD_H - 250);
+      if (CartoonItems[key]) {
+        fctx.save();
+        fctx.translate(px, py);
+        fctx.rotate((rng() - 0.5) * 0.4);
+        CartoonItems[key](fctx, 0.9, true);
+        fctx.restore();
+      }
     }
-    return c.toDataURL('image/png');
+    return c.toDataURL('image/jpeg', 0.9);
   } else {
-    const c = document.createElement('canvas');
-    c.width = 128;
-    c.height = 128;
-    const g = c.getContext('2d');
-    const nameMatch = prompt.match(/of "([^"]+)"/);
-    const itemName = nameMatch ? nameMatch[1] : '';
-    const foundCatalog = ITEM_CATALOG.find((it) => it.name === itemName);
-    g.save();
-    g.translate(64, 64);
-    g.rotate((rng() - 0.5) * 0.25);
-    // Lingkaran sorotan kartun halus
-    g.beginPath();
-    g.arc(0, 0, 44, 0, Math.PI * 2);
-    fillStroke(g, '#fff9db', INK, 3);
-    if (foundCatalog && CartoonItems[foundCatalog.id]) {
-      CartoonItems[foundCatalog.id](g, 2.15, false);
-    } else {
-      const keys = Object.keys(CartoonItems);
-      const fallbackKey = keys[Math.floor(rng() * keys.length)];
-      CartoonItems[fallbackKey](g, 2.15, false);
+    const cleanItemName = prompt.replace(/^.*?"([^"]+)".*$/, '$1');
+    const foundItem = ITEM_CATALOG.find((it) => it.name === cleanItemName);
+    const itemKey = foundItem ? foundItem.id : ITEM_CATALOG[Math.floor(Math.random() * ITEM_CATALOG.length)].id;
+    fctx.save();
+    fctx.translate(64, 64);
+    if (CartoonItems[itemKey]) {
+      CartoonItems[itemKey](fctx, 2.5, false);
     }
-    g.restore();
+    fctx.restore();
     return c.toDataURL('image/png');
   }
+}
+
+// Pemanggilan Gemini Image Generation dengan fallback otomatis
+async function generateCartoonImageAI(prompt, isBackground = true) {
+  const apiKey = (studioGeminiApiKey || '').trim();
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent${
+    apiKey ? `?key=${encodeURIComponent(apiKey)}` : ''
+  }`;
+  try {
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { responseModalities: ['IMAGE'] }
+      })
+    });
+    if (!response.ok) {
+      return renderLocalFallbackIllustration(prompt, isBackground);
+    }
+    const result = await response.json();
+    const parts = result?.candidates?.[0]?.content?.parts || [];
+    const imgPart = parts.find((p) => p.inlineData && p.inlineData.data);
+    if (!imgPart) {
+      return renderLocalFallbackIllustration(prompt, isBackground);
+    }
+    const mime = imgPart.inlineData.mimeType || 'image/png';
+    return `data:${mime};base64,${imgPart.inlineData.data}`;
+  } catch (e) {
+    return renderLocalFallbackIllustration(prompt, isBackground);
+  }
+}
+
+// Deteksi & Crop otomatis benda nyata langsung dari gambar latar (100% menyatu!)
+async function detectAndCropObjectsFromBackground(themeName, bgDataUrl) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = async () => {
+      const apiKey = (studioGeminiApiKey || '').trim();
+      const base64Data = bgDataUrl.includes(',') ? bgDataUrl.split(',')[1] : '';
+      const mimeType = bgDataUrl.startsWith('data:image/png') ? 'image/png' : 'image/jpeg';
+      let detections = [];
+
+      if (base64Data) {
+        try {
+          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent${
+            apiKey ? `?key=${encodeURIComponent(apiKey)}` : ''
+          }`;
+          const resp = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{
+                parts: [
+                  {
+                    text: 'Deteksi 18 sampai 24 objek/benda terpisah yang terlihat jelas di dalam ilustrasi kartun ini untuk permainan cari benda tersembunyi. Kembalikan HANYA JSON array murni berisi objek: [{"name":"Nama Benda Indonesia","box_2d":[ymin,xmin,ymax,xmax]}] dengan koordinat skala 0 sampai 1000.'
+                  },
+                  { inlineData: { mimeType, data: base64Data } }
+                ]
+              }],
+              generationConfig: { responseMimeType: 'application/json' }
+            })
+          });
+
+          if (resp.ok) {
+            const data = await resp.json();
+            const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '[]';
+            const parsed = JSON.parse(rawText.replace(/```json|```/g, '').trim());
+            if (Array.isArray(parsed)) {
+              detections = parsed.filter((d) => Array.isArray(d.box_2d) && d.box_2d.length === 4);
+            }
+          }
+        } catch (err) {}
+      }
+
+      // Fallback grid deteksi cerdas dari gambar apabila API Vision tidak mengembalikan JSON
+      if (detections.length < 10) {
+        const themeIdx = Math.max(0, WORLD_THEMES.findIndex((t) => t.name === themeName));
+        const rng = seededRandom(7700 + themeIdx * 97);
+        const fallbackSpots = [];
+        let attempts = 0;
+        while (fallbackSpots.length < 20 && attempts < 500) {
+          attempts++;
+          const cx = Math.round(90 + rng() * 820);
+          const cy = Math.round(140 + rng() * 740);
+          if (!fallbackSpots.some((s) => Math.hypot(s.cx - cx, s.cy - cy) < 95)) {
+            fallbackSpots.push({ cx, cy });
+          }
+        }
+        detections = fallbackSpots.map((sp, i) => ({
+          name: `Benda #${i + 1}`,
+          box_2d: [
+            Math.max(0, sp.cy - 42),
+            Math.max(0, sp.cx - 42),
+            Math.min(1000, sp.cy + 42),
+            Math.min(1000, sp.cx + 42)
+          ]
+        }));
+      }
+
+      // Potong (crop) setiap kotak benda dari gambar latar asli menjadi ikon target
+      const croppedItems = [];
+      detections.slice(0, 24).forEach((det, idx) => {
+        const [ymin, xmin, ymax, xmax] = det.box_2d;
+        const sx = Math.max(0, (xmin / 1000) * img.width);
+        const sy = Math.max(0, (ymin / 1000) * img.height);
+        const sw = Math.max(24, ((xmax - xmin) / 1000) * img.width);
+        const sh = Math.max(24, ((ymax - ymin) / 1000) * img.height);
+
+        const cropCanvas = document.createElement('canvas');
+        cropCanvas.width = 96;
+        cropCanvas.height = 96;
+        const cctx = cropCanvas.getContext('2d');
+        const side = Math.max(sw, sh);
+        const padX = (side - sw) / 2;
+        const padY = (side - sh) / 2;
+        cctx.drawImage(
+          img,
+          Math.max(0, sx - padX),
+          Math.max(0, sy - padY),
+          Math.min(img.width, side),
+          Math.min(img.height, side),
+          0,
+          0,
+          96,
+          96
+        );
+
+        const cropUrl = cropCanvas.toDataURL('image/png');
+        getLoadedAsset(cropUrl);
+
+        const worldX = Math.round(((xmin + xmax) / 2000) * WORLD_W);
+        const worldY = Math.round(((ymin + ymax) / 2000) * WORLD_H);
+        const hitRadius = Math.max(26, Math.min(48, Math.round((((xmax - xmin) / 1000) * WORLD_W) * 0.52)));
+
+        croppedItems.push({
+          id: `obj_${idx}_${Date.now().toString(36).slice(-3)}`,
+          name: det.name || `Benda #${idx + 1}`,
+          x: worldX,
+          y: worldY,
+          r: hitRadius,
+          cropUrl
+        });
+      });
+
+      CUSTOM_ASSETS.detectedItems[themeName] = croppedItems;
+      resolve(croppedItems);
+    };
+    img.onerror = () => resolve([]);
+    img.src = bgDataUrl;
+  });
+}
+
+function getItemsForBackground(themeName) {
+  const themeIndex = Math.max(0, WORLD_THEMES.findIndex((t) => t.name === themeName));
+  const rng = seededRandom(1000 + (themeIndex + 1) * 37);
+  const pool = [...ITEM_CATALOG];
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, 10);
 }
 
 async function autoGenerateSingleBackground(themeName, silent = false) {
   if (isGeneratingAsset && !silent) return false;
-  sfx.init();
-  selectedStudioBgName = themeName;
+  if (!silent) sfx.init();
   const themeObj = WORLD_THEMES.find((t) => t.name === themeName);
   const effectiveTitle = themeObj?.displayName || themeName;
 
   if (!silent) {
-    renderAssetStudio();
-    setStudioLoading(true, `✨ AI menggambar latar "${effectiveTitle}"...`);
+    setStudioLoading(true, `🎨 Sedang menggambar & mendeteksi benda pada "${effectiveTitle}"...`);
   }
-  const prompt = `Cute 2D cartoon hidden object game scene background of "${effectiveTitle}", in the style of Find Out mobile game, bold dark brown ink outlines, vibrant cel-shaded colors, cozy detailed environment with toys and props, wide angle, no text, no UI`;
-  const url = await generateCartoonImageAI(prompt, true);
-  if (!silent) {
-    setStudioLoading(false);
-  }
-
-  if (url) {
-    CUSTOM_ASSETS.backgrounds[themeName] = url;
-    _imageAssetCache.delete(url);
-    getLoadedAsset(url);
-    await saveStoredCustomAssets();
-    renderAssetStudio();
+  const prompt = `2D cute colorful vector cartoon hidden object game background illustration of "${effectiveTitle}", Find Out mobile game art style, bold clean dark brown outlines, cel-shaded vibrant colors, rich detailed props and cozy environment, wide landscape view, no text, no watermark`;
+  const dataUrl = await generateCartoonImageAI(prompt, true);
+  if (dataUrl) {
+    CUSTOM_ASSETS.backgrounds[themeName] = dataUrl;
+    getLoadedAsset(dataUrl);
+    await detectAndCropObjectsFromBackground(themeName, dataUrl);
     if (!silent) {
-      sfx.playFound(2);
-      showLobbyToast(`🔒 Latar "${effectiveTitle}" disimpan permanen!`);
-    }
-    return true;
-  } else {
-    if (!silent) {
-      sfx.playWrong();
-      showLobbyToast('❌ Gagal membuat latar AI. Coba lagi.', true);
-    }
-    return false;
-  }
-}
-
-async function autoGenerateSingleItem(itemObj, contextBgName = selectedStudioBgName, silent = false) {
-  if (isGeneratingAsset && !silent) return false;
-  sfx.init();
-  const themeObj = WORLD_THEMES.find((t) => t.name === contextBgName);
-  const effectiveTitle = themeObj?.displayName || contextBgName;
-
-  if (!silent) {
-    setStudioLoading(true, `✨ AI menggambar "${itemObj.name}" bertema "${effectiveTitle}"...`);
-  }
-  const prompt = `Single cute 2D cartoon hidden object game icon of "${itemObj.name}" themed for "${effectiveTitle}", in the style of Find Out mobile game, thick black ink outline, bright cel-shaded colors, centered on a pure solid white background, no text, no frame`;
-  const url = await generateCartoonImageAI(prompt, false);
-  if (!silent) {
-    setStudioLoading(false);
-  }
-
-  if (url) {
-    CUSTOM_ASSETS.items[itemObj.id] = url;
-    _imageAssetCache.delete(url);
-    getLoadedAsset(url);
-    await saveStoredCustomAssets();
-    renderAssetStudio();
-    if (!silent) {
-      sfx.playFound(2);
-      showLobbyToast(`🔒 Benda "${itemObj.name}" disimpan permanen!`);
-    }
-    return true;
-  } else {
-    if (!silent) {
-      sfx.playWrong();
-      showLobbyToast('❌ Gagal membuat ikon AI. Coba lagi.', true);
-    }
-    return false;
-  }
-}
-
-async function autoGenerateItemsForBackground(themeName, silent = false) {
-  if (isGeneratingAsset && !silent) return 0;
-  sfx.init();
-  selectedStudioBgName = themeName;
-  const themeObj = WORLD_THEMES.find((t) => t.name === themeName);
-  const effectiveTitle = themeObj?.displayName || themeName;
-
-  if (!silent) renderAssetStudio();
-  const bgItems = getItemsForBackground(themeName).slice(0, 6);
-  let successCount = 0;
-
-  for (let i = 0; i < bgItems.length; i++) {
-    const itemObj = bgItems[i];
-    setStudioLoading(true, `✨ (${i + 1}/${bgItems.length}) Menggambar "${itemObj.name}" untuk "${effectiveTitle}"...`);
-    const ok = await autoGenerateSingleItem(itemObj, themeName, true);
-    if (ok) successCount++;
-    if (i < bgItems.length - 1) {
-      await new Promise((r) => setTimeout(r, 800));
-    }
-  }
-
-  if (!silent) {
-    setStudioLoading(false);
-    if (successCount > 0) {
+      await saveStoredCustomAssets();
+      setStudioLoading(false);
+      renderAssetStudio();
       sfx.playWin();
-      showLobbyToast(`🔒 ${successCount}/${bgItems.length} benda untuk "${effectiveTitle}" disimpan permanen!`);
-    } else {
-      sfx.playWrong();
-      showLobbyToast('❌ Gagal membuat ikon AI. Periksa koneksi lalu coba lagi.', true);
+      const cnt = CUSTOM_ASSETS.detectedItems[themeName]?.length || 0;
+      showLobbyToast(`✅ Latar "${effectiveTitle}" + ${cnt} benda terdeteksi tersimpan!`);
     }
+    return true;
+  } else {
+    if (!silent) {
+      setStudioLoading(false);
+      sfx.playWrong();
+      showLobbyToast('❌ Gagal membuat gambar latar.', true);
+    }
+    return false;
   }
-  return successCount;
 }
 
-// GENERATE GABUNGAN: LATAR BELAKANG + 6 BENDA LATAR SECARA SEKALIGUS & SIMPAN PERMANEN
+// GENERATE GABUNGAN: 1X GENERATE LATAR + DETEKSI & CROP BENDA ASLI DI DALAM GAMBAR!
 async function autoGenerateCombinedBgAndItems(themeName) {
   if (isGeneratingAsset) return;
   sfx.init();
@@ -4609,394 +4846,428 @@ async function autoGenerateCombinedBgAndItems(themeName) {
     return;
   }
 
-  await new Promise((r) => setTimeout(r, 900));
-  setStudioLoading(true, `⚡ Langkah 2/2: Menggambar 6 benda tematik pada "${effectiveTitle}"...`);
-  const itemsOkCount = await autoGenerateItemsForBackground(themeName, true);
-
+  const detectedCount = CUSTOM_ASSETS.detectedItems[themeName]?.length || 0;
   setStudioLoading(false);
   await saveStoredCustomAssets();
   renderAssetStudio();
   sfx.playWin();
-  showLobbyToast(`🔒 Gabungan Latar + ${itemsOkCount} Benda "${effectiveTitle}" tersimpan permanen!`);
+  showLobbyToast(`🔒 Latar + ${detectedCount} benda asli dari gambar tersimpan permanen!`);
+}
+
+// GENERATE MASSAL SELURUH LATAR (1 - 100) + DETEKSI & CROP BENDA OTOMATIS
+async function batchGenerateAllBackgrounds() {
+  if (isGeneratingAsset) return;
+  sfx.init();
+  cancelBatchGeneration = false;
+
+  const defaultThemes = WORLD_THEMES.filter((t) => !t.isEmptySlot);
+  const pendingThemes = defaultThemes.filter(
+    (t) => !CUSTOM_ASSETS.backgrounds[t.name] || !(CUSTOM_ASSETS.detectedItems[t.name]?.length > 0)
+  );
+  const targetList = pendingThemes.length > 0 ? pendingThemes : defaultThemes;
+  const total = targetList.length;
+
+  let successCount = 0;
+  for (let i = 0; i < total; i++) {
+    if (cancelBatchGeneration) break;
+    const theme = targetList[i];
+    const effectiveTitle = theme.displayName || theme.name;
+    selectedStudioBgName = theme.name;
+
+    setStudioLoading(
+      true,
+      `🚀 Memproses (${i + 1}/${total}): "${effectiveTitle}" + Deteksi Benda...`,
+      true
+    );
+
+    const ok = await autoGenerateSingleBackground(theme.name, true);
+    if (ok) successCount++;
+  }
+
+  const wasCancelled = cancelBatchGeneration;
+  cancelBatchGeneration = false;
+  setStudioLoading(false);
+  await saveStoredCustomAssets();
+  renderAssetStudio();
+
+  if (wasCancelled) {
+    showLobbyToast(`⏹️ Dihentikan! ${successCount} latar berhasil dibuat & disimpan permanen.`);
+  } else {
+    sfx.playWin();
+    showLobbyToast(`🎉 Selesai! ${successCount}/${total} latar + benda terdeteksi tersimpan permanen!`);
+  }
+}
+
+async function autoGenerateSingleItem(itemObj, contextBgName = selectedStudioBgName, silent = false) {
+  if (isGeneratingAsset && !silent) return false;
+  if (!silent) sfx.init();
+  const themeObj = WORLD_THEMES.find((t) => t.name === contextBgName);
+  const effectiveTitle = themeObj?.displayName || contextBgName;
+
+  if (!silent) {
+    setStudioLoading(true, `🧸 Membuat ikon "${itemObj.name}" untuk latar "${effectiveTitle}"...`);
+  }
+  const prompt = `Single cute 2D cartoon game icon of "${itemObj.name}" that fits naturally inside a "${effectiveTitle}" scene, Find Out mobile game style, bold dark brown outline, cel-shaded vibrant colors, centered on solid plain white background, no text, no shadow`;
+  const dataUrl = await generateCartoonImageAI(prompt, false);
+  if (dataUrl) {
+    CUSTOM_ASSETS.items[itemObj.id] = dataUrl;
+    getLoadedAsset(dataUrl);
+    if (!silent) {
+      await saveStoredCustomAssets();
+      setStudioLoading(false);
+      renderAssetStudio();
+      sfx.playFound(2);
+      showLobbyToast(`🔒 Benda "${itemObj.name}" tersimpan permanen!`);
+    }
+    return true;
+  } else {
+    if (!silent) {
+      setStudioLoading(false);
+      sfx.playWrong();
+      showLobbyToast(`❌ Gagal membuat "${itemObj.name}".`, true);
+    }
+    return false;
+  }
+}
+
+async function autoGenerateAllItems() {
+  if (isGeneratingAsset) return;
+  sfx.init();
+  const targetItems =
+    studioItemsFilterMode === 'bg' ? getItemsForBackground(selectedStudioBgName) : ITEM_CATALOG;
+  const themeObj = WORLD_THEMES.find((t) => t.name === selectedStudioBgName);
+  const effectiveTitle = themeObj?.displayName || selectedStudioBgName;
+
+  for (let i = 0; i < targetItems.length; i++) {
+    const it = targetItems[i];
+    setStudioLoading(true, `🧸 Membuat benda (${i + 1}/${targetItems.length}) untuk "${effectiveTitle}": ${it.name}...`);
+    await autoGenerateSingleItem(it, selectedStudioBgName, true);
+  }
+  await saveStoredCustomAssets();
+  setStudioLoading(false);
+  renderAssetStudio();
+  sfx.playWin();
+  showLobbyToast(`🔒 ${targetItems.length} benda tersimpan permanen!`);
 }
 
 function renderAssetStudio() {
   const bgGrid = document.getElementById('studioBgGrid');
-  if (!bgGrid) return;
-  bgGrid.innerHTML = '';
+  const itemsGrid = document.getElementById('studioItemsGrid');
+  if (!bgGrid || !itemsGrid) return;
 
+  const keyInput = document.getElementById('studioGeminiKeyInput');
+  if (keyInput && !keyInput.value && studioGeminiApiKey) {
+    keyInput.value = studioGeminiApiKey;
+  }
+
+  const selectedThemeObj = WORLD_THEMES.find((t) => t.name === selectedStudioBgName) || WORLD_THEMES[0];
+  const selectedEffectiveTitle = selectedThemeObj.displayName || selectedThemeObj.name;
+
+  // Update Filter Buttons UI
   const btnAll = document.getElementById('btnFilterBgAll');
   const btnDef = document.getElementById('btnFilterBgDefault');
   const btnSlots = document.getElementById('btnFilterBgSlots');
   if (btnAll && btnDef && btnSlots) {
-    btnAll.className = `btn-toon ${studioBgFilter === 'all' ? 'toon-mint' : 'toon-pill'} px-2.5 py-0.5 rounded-full text-[11px] font-extrabold`;
-    btnDef.className = `btn-toon ${studioBgFilter === 'default' ? 'toon-mint' : 'toon-pill'} px-2.5 py-0.5 rounded-full text-[11px] font-extrabold`;
-    btnSlots.className = `btn-toon ${studioBgFilter === 'slots' ? 'toon-mint' : 'toon-pill'} px-2.5 py-0.5 rounded-full text-[11px] font-extrabold`;
+    [
+      [btnAll, 'all'],
+      [btnDef, 'default'],
+      [btnSlots, 'slots']
+    ].forEach(([b, mode]) => {
+      b.classList.remove('toon-mint', 'toon-pill');
+      b.classList.add(studioBgFilter === mode ? 'toon-mint' : 'toon-pill');
+    });
   }
 
-  const searchQ = (document.getElementById('studioBgSearch')?.value || '').trim().toLowerCase();
-  const filteredThemes = WORLD_THEMES.map((t, idx) => ({ theme: t, num: idx + 1 }))
-    .filter(({ theme, num }) => {
-      if (studioBgFilter === 'default' && theme.isEmptySlot) return false;
-      if (studioBgFilter === 'slots' && !theme.isEmptySlot) return false;
-      const disp = (theme.displayName || theme.name).toLowerCase();
-      return !searchQ || disp.includes(searchQ) || String(num) === searchQ;
-    });
+  // Filter 300 Backgrounds
+  const q = studioBgQuery.trim().toLowerCase();
+  const filteredThemes = WORLD_THEMES.map((t, idx) => ({ theme: t, num: idx + 1 })).filter(({ theme, num }) => {
+    if (studioBgFilter === 'default' && theme.isEmptySlot) return false;
+    if (studioBgFilter === 'slots' && !theme.isEmptySlot) return false;
+    if (!q) return true;
+    const label = (theme.displayName || theme.name).toLowerCase();
+    return label.includes(q) || String(num) === q || `#${num}` === q;
+  });
 
-  filteredThemes.forEach(({ theme, num }) => {
-    const currentUrl = CUSTOM_ASSETS.backgrounds[theme.name] || '';
-    const isSelected = selectedStudioBgName === theme.name;
-    const displayTitle = theme.displayName || theme.name;
+  bgGrid.innerHTML = '';
+  filteredThemes.slice(0, 60).forEach(({ theme, num }) => {
+    const isSelected = theme.name === selectedStudioBgName;
+    const hasCustomBg = Boolean(CUSTOM_ASSETS.backgrounds[theme.name]);
+    const displayLabel = theme.displayName || theme.name;
     const card = document.createElement('div');
-    card.className = `${isSelected ? 'toon-mint' : 'toon-pill'} rounded-3xl p-3.5 flex flex-col justify-between gap-2.5 cursor-pointer`;
-    card.onclick = (e) => {
-      if (e.target.closest('button') || e.target.closest('input')) return;
+    card.className = `rounded-3xl p-3.5 flex flex-col justify-between transition-all ${
+      isSelected ? 'toon-mint ring-2 ring-[#2b1d16]' : 'toon-pill'
+    }`;
+
+    const previewCanvas = document.createElement('canvas');
+    previewCanvas.width = 350;
+    previewCanvas.height = 212;
+    previewCanvas.className = 'w-full h-32 object-cover rounded-2xl border-2 border-[#2b1d16] bg-sky-100 mb-2 cursor-pointer';
+    const pctx = previewCanvas.getContext('2d');
+    pctx.save();
+    pctx.scale(0.25, 0.25);
+    theme.drawBackground(pctx, 0);
+    pctx.restore();
+    previewCanvas.onclick = () => {
       selectedStudioBgName = theme.name;
       renderAssetStudio();
     };
 
-    const previewWrap = document.createElement('div');
-    previewWrap.className = 'w-full h-28 rounded-2xl border-2 border-[#2b1d16] overflow-hidden bg-sky-100 relative';
-    if (currentUrl) {
-      previewWrap.innerHTML = `<img src="${currentUrl}" class="w-full h-full object-cover" alt="${displayTitle}" /><span class="absolute top-1.5 right-1.5 bg-emerald-400 border-2 border-[#2b1d16] text-[10px] font-extrabold px-2 py-0.5 rounded-full">🔒 Permanen ✓</span>`;
-    } else {
-      const pCanvas = document.createElement('canvas');
-      pCanvas.width = 350;
-      pCanvas.height = 212;
-      pCanvas.className = 'w-full h-full object-cover';
-      const pCtx = pCanvas.getContext('2d');
-      pCtx.scale(0.25, 0.25);
-      theme.drawBackground(pCtx, 0);
-      previewWrap.appendChild(pCanvas);
-    }
+    const statusBadge = hasCustomBg
+      ? '<span class="bg-emerald-500 text-white border border-[#2b1d16] px-2 py-0.5 rounded-full text-[10px] font-extrabold">🔒 Permanen</span>'
+      : theme.isEmptySlot
+        ? '<span class="bg-amber-200 border border-[#2b1d16] px-2 py-0.5 rounded-full text-[10px] font-extrabold">Slot Kosong</span>'
+        : '<span class="bg-white border border-[#2b1d16] px-2 py-0.5 rounded-full text-[10px] font-extrabold">Bawaan</span>';
 
-    const titleEl = document.createElement('div');
-    titleEl.className = 'font-cartoon font-bold text-sm text-[#2b1d16] flex items-center justify-between gap-1';
+    card.innerHTML = `
+      <div>
+        <div class="preview-slot"></div>
+        <div class="flex items-center justify-between gap-1 mb-1">
+          <div class="font-cartoon font-bold text-sm text-[#2b1d16] truncate">#${num} ${displayLabel}</div>
+          <div class="flex items-center gap-1 shrink-0">
+            ${isSelected ? '<span class="bg-white border border-[#2b1d16] px-2 py-0.5 rounded-full text-[10px] font-extrabold">Dipilih</span>' : ''}
+            ${statusBadge}
+          </div>
+        </div>
+        ${
+          theme.isEmptySlot
+            ? `<div class="mb-2 flex items-center gap-1">
+                <input type="text" value="${displayLabel}" placeholder="Nama Latar Baru..." class="rename-slot-input bg-white border-2 border-[#2b1d16] rounded-xl px-2 py-1 text-[11px] font-bold text-[#2b1d16] flex-1 outline-none" />
+                <button class="btn-save-name btn-toon toon-yellow px-2 py-1 rounded-xl font-cartoon font-bold text-[10px]">💾</button>
+              </div>`
+            : ''
+        }
+      </div>
+      <div class="grid grid-cols-4 gap-1.5 mt-1">
+        <button class="btn-gen-combo btn-toon bg-gradient-to-b from-[#ff8787] to-[#fa5252] text-white border-2 border-[#2b1d16] py-1.5 rounded-xl font-cartoon font-bold text-[11px]" title="Generate Latar + Benda Sekaligus">⚡ Gabung</button>
+        <button class="btn-gen-bg btn-toon toon-yellow py-1.5 rounded-xl font-cartoon font-bold text-[11px]">✨ Latar</button>
+        <label class="btn-toon toon-blue text-white py-1.5 rounded-xl font-cartoon font-bold text-[11px] text-center cursor-pointer">
+          📁 Upload
+          <input type="file" accept="image/*" class="hidden input-upload-bg" />
+        </label>
+        <button class="btn-del-bg btn-toon toon-pill py-1.5 rounded-xl font-cartoon font-bold text-[11px] text-rose-600">🗑️ Hapus</button>
+      </div>
+    `;
+    card.querySelector('.preview-slot').appendChild(previewCanvas);
 
     if (theme.isEmptySlot) {
-      const nameInput = document.createElement('input');
-      nameInput.type = 'text';
-      nameInput.value = displayTitle;
-      nameInput.placeholder = 'Nama tema latar...';
-      nameInput.title = 'Ubah nama tema latar untuk AI Generate';
-      nameInput.className = 'bg-white/90 border-2 border-[#2b1d16] rounded-lg px-2 py-0.5 text-xs font-extrabold text-[#2b1d16] w-full mr-1 outline-none';
-      nameInput.onchange = async () => {
-        const val = nameInput.value.trim() || theme.name;
+      const renameInput = card.querySelector('.rename-slot-input');
+      const saveNameBtn = card.querySelector('.btn-save-name');
+      saveNameBtn.onclick = async () => {
+        const val = renameInput.value.trim();
+        if (!val) return;
         theme.displayName = val;
-        CUSTOM_SLOT_NAMES[theme.name] = val;
         await saveStoredCustomAssets();
         renderAssetStudio();
+        showLobbyToast(`✏️ Nama slot #${num} diubah menjadi "${val}"!`);
       };
-      titleEl.appendChild(nameInput);
-    } else {
-      titleEl.innerHTML = `<span class="truncate">#${num} ${displayTitle}</span>`;
     }
 
-    if (isSelected) {
-      const selBadge = document.createElement('span');
-      selBadge.className = 'text-[10px] bg-white border border-[#2b1d16] px-2 py-0.5 rounded-full shrink-0';
-      selBadge.textContent = 'Dipilih';
-      titleEl.appendChild(selBadge);
-    }
-
-    const btnRow = document.createElement('div');
-    btnRow.className = 'grid grid-cols-4 gap-1';
-
-    const btnCombo = document.createElement('button');
-    btnCombo.title = 'Generate Latar + 6 Benda Sekaligus';
-    btnCombo.className = 'btn-toon bg-rose-400 text-white border-2 border-[#2b1d16] shadow-[0_2px_0_#2b1d16] py-1.5 px-1 rounded-xl font-cartoon font-bold text-[10px] flex items-center justify-center gap-0.5';
-    btnCombo.innerHTML = '<span>⚡</span><span>Gabung</span>';
-    btnCombo.onclick = () => autoGenerateCombinedBgAndItems(theme.name);
-
-    const btnAi = document.createElement('button');
-    btnAi.title = 'Generate Gambar Latar Saja';
-    btnAi.className = 'btn-toon toon-yellow py-1.5 px-1 rounded-xl font-cartoon font-bold text-[10px] flex items-center justify-center gap-0.5';
-    btnAi.innerHTML = '<span>🖼️</span><span>Latar</span>';
-    btnAi.onclick = () => autoGenerateSingleBackground(theme.name);
-
-    const btnAiItems = document.createElement('button');
-    btnAiItems.title = 'Generate 6 Benda Saja';
-    btnAiItems.className = 'btn-toon toon-mint py-1.5 px-1 rounded-xl font-cartoon font-bold text-[10px] flex items-center justify-center gap-0.5';
-    btnAiItems.innerHTML = '<span>🧸</span><span>Benda</span>';
-    btnAiItems.onclick = () => autoGenerateItemsForBackground(theme.name);
-
-    const fileInput = document.createElement('input');
-    fileInput.type = 'file';
-    fileInput.accept = 'image/*';
-    fileInput.className = 'hidden';
-    fileInput.onchange = async (e) => {
+    card.querySelector('.btn-gen-combo').onclick = () => autoGenerateCombinedBgAndItems(theme.name);
+    card.querySelector('.btn-gen-bg').onclick = () => autoGenerateSingleBackground(theme.name, false);
+    card.querySelector('.input-upload-bg').onchange = async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async () => {
-        CUSTOM_ASSETS.backgrounds[theme.name] = reader.result;
-        getLoadedAsset(reader.result);
-        await saveStoredCustomAssets();
-        renderAssetStudio();
-        showLobbyToast(`🔒 Latar "${displayTitle}" disimpan permanen!`);
-      };
-      reader.readAsDataURL(file);
+      const dataUrl = await fileToResizedDataURL(file, 1400, 850, 'image/jpeg', 0.88);
+      CUSTOM_ASSETS.backgrounds[theme.name] = dataUrl;
+      getLoadedAsset(dataUrl);
+      setStudioLoading(true, `🔍 Mendeteksi benda otomatis dari gambar "${displayLabel}"...`);
+      await detectAndCropObjectsFromBackground(theme.name, dataUrl);
+      setStudioLoading(false);
+      await saveStoredCustomAssets();
+      renderAssetStudio();
+      const cnt = CUSTOM_ASSETS.detectedItems[theme.name]?.length || 0;
+      showLobbyToast(`🔒 Latar "${displayLabel}" + ${cnt} benda terdeteksi tersimpan permanen!`);
+    };
+    card.querySelector('.btn-del-bg').onclick = async () => {
+      delete CUSTOM_ASSETS.backgrounds[theme.name];
+      delete CUSTOM_ASSETS.detectedItems[theme.name];
+      await saveStoredCustomAssets();
+      renderAssetStudio();
+      showLobbyToast(`🗑️ Latar "${displayLabel}" dihapus oleh Admin.`);
     };
 
-    const btnUpload = document.createElement('button');
-    btnUpload.title = 'Upload Gambar Latar';
-    btnUpload.className = 'btn-toon toon-blue text-white py-1.5 px-1 rounded-xl font-cartoon font-bold text-[10px] flex items-center justify-center gap-0.5';
-    btnUpload.innerHTML = '<span>📁</span><span>Upload</span>';
-    btnUpload.onclick = () => fileInput.click();
-
-    btnRow.appendChild(btnCombo);
-    btnRow.appendChild(btnAi);
-    btnRow.appendChild(btnAiItems);
-    btnRow.appendChild(btnUpload);
-
-    card.appendChild(previewWrap);
-    card.appendChild(titleEl);
-    card.appendChild(btnRow);
-    card.appendChild(fileInput);
     bgGrid.appendChild(card);
   });
 
-  // Render Items belonging to the currently selected background or all 60 items
-  const activeThemeObj = WORLD_THEMES.find((t) => t.name === selectedStudioBgName);
-  const activeDisplayTitle = activeThemeObj?.displayName || selectedStudioBgName;
-  const itemsHeader = document.getElementById('studioItemsHeader');
-  if (itemsHeader) {
-    itemsHeader.textContent = studioShowAllItems
-      ? '🔍 Semua Koleksi Aset Benda (60 Item)'
-      : `🔍 Aset Benda pada Latar: ${activeDisplayTitle}`;
+  // Render Items Grid (Menampilkan Benda Hasil Deteksi AI dari Latar jika ada, atau daftar item bawaan)
+  const detectedForBg = CUSTOM_ASSETS.detectedItems?.[selectedStudioBgName] || [];
+  const bgSpecificItems = getItemsForBackground(selectedStudioBgName);
+  const displayedItems =
+    studioItemsFilterMode === 'bg' && detectedForBg.length > 0
+      ? detectedForBg
+      : studioItemsFilterMode === 'bg'
+        ? bgSpecificItems
+        : ITEM_CATALOG;
+
+  const headerEl = document.getElementById('studioItemsHeader');
+  if (headerEl) {
+    headerEl.textContent =
+      detectedForBg.length > 0 && studioItemsFilterMode === 'bg'
+        ? `🔍 Benda Terdeteksi dari Latar: ${selectedEffectiveTitle} (${detectedForBg.length} Objek)`
+        : `🔍 Aset Benda pada Latar: ${selectedEffectiveTitle}`;
   }
 
-  const btnFilterBg = document.getElementById('btnStudioFilterBgItems');
-  const btnFilterAll = document.getElementById('btnStudioFilterAllItems');
-  if (btnFilterBg && btnFilterAll) {
-    btnFilterBg.className = `btn-toon ${!studioShowAllItems ? 'toon-mint' : 'toon-pill'} px-2.5 py-0.5 rounded-full text-[11px] font-extrabold`;
-    btnFilterAll.className = `btn-toon ${studioShowAllItems ? 'toon-mint' : 'toon-pill'} px-2.5 py-0.5 rounded-full text-[11px] font-extrabold`;
+  const btnFilterBgItems = document.getElementById('btnStudioFilterBgItems');
+  const btnFilterAllItems = document.getElementById('btnStudioFilterAllItems');
+  if (btnFilterBgItems && btnFilterAllItems) {
+    btnFilterBgItems.textContent = `Latar Ini (${detectedForBg.length > 0 ? detectedForBg.length : bgSpecificItems.length})`;
+    btnFilterBgItems.classList.remove('toon-mint', 'toon-pill');
+    btnFilterAllItems.classList.remove('toon-mint', 'toon-pill');
+    btnFilterBgItems.classList.add(studioItemsFilterMode === 'bg' ? 'toon-mint' : 'toon-pill');
+    btnFilterAllItems.classList.add(studioItemsFilterMode === 'all' ? 'toon-mint' : 'toon-pill');
   }
 
-  const itemsGrid = document.getElementById('studioItemsGrid');
   itemsGrid.innerHTML = '';
-  const bgItems = studioShowAllItems ? ITEM_CATALOG : getItemsForBackground(selectedStudioBgName);
-  bgItems.forEach((itemObj) => {
-    const customUrl = CUSTOM_ASSETS.items[itemObj.id] || '';
+  displayedItems.forEach((it) => {
+    const isDetectedCrop = Boolean(it.cropUrl);
+    const hasCustom = isDetectedCrop || Boolean(CUSTOM_ASSETS.items[it.id]);
     const card = document.createElement('div');
-    card.className = 'toon-pill rounded-2xl p-2.5 flex flex-col items-center justify-between gap-1.5 text-center';
+    card.className = `${hasCustom ? 'toon-mint' : 'toon-pill'} rounded-2xl p-2.5 text-center flex flex-col items-center justify-between`;
 
-    const box = document.createElement('div');
-    box.className = 'w-14 h-14 rounded-xl bg-amber-50 border-2 border-[#2b1d16] flex items-center justify-center overflow-hidden';
-    if (customUrl) {
-      box.innerHTML = `<img src="${customUrl}" class="w-11 h-11 object-contain" alt="${itemObj.name}" />`;
+    const ic = document.createElement('canvas');
+    ic.width = 56;
+    ic.height = 56;
+    ic.className = 'w-12 h-12 mb-1 rounded-xl bg-white border border-[#2b1d16] object-cover';
+    const ictx = ic.getContext('2d');
+    if (isDetectedCrop) {
+      const cImg = getLoadedAsset(it.cropUrl);
+      if (cImg) ictx.drawImage(cImg, 2, 2, 52, 52);
     } else {
-      const ic = document.createElement('canvas');
-      ic.width = 48;
-      ic.height = 48;
-      const ictx = ic.getContext('2d');
-      ictx.translate(24, 24);
-      if (CartoonItems[itemObj.id]) CartoonItems[itemObj.id](ictx, 0.95, false);
-      box.appendChild(ic);
+      ictx.translate(28, 28);
+      if (CartoonItems[it.id]) CartoonItems[it.id](ictx, 1.05, false);
     }
 
-    const lbl = document.createElement('div');
-    lbl.className = 'text-[11px] font-extrabold text-[#2b1d16] truncate w-full';
-    lbl.textContent = itemObj.name;
+    card.innerHTML = `
+      <div class="item-icon-slot"></div>
+      <div class="font-cartoon font-bold text-xs text-[#2b1d16] truncate w-full mb-1.5">${it.name}</div>
+      ${
+        isDetectedCrop
+          ? `<div class="text-[10px] font-extrabold text-emerald-800 bg-white/80 border border-[#2b1d16] rounded-lg px-2 py-0.5 w-full">✂️ Potongan Latar</div>`
+          : `<div class="grid grid-cols-2 gap-1 w-full">
+              <button class="btn-gen-it btn-toon toon-yellow py-1 rounded-lg font-cartoon font-bold text-[10px]">✨ AI</button>
+              <label class="btn-toon toon-blue text-white py-1 rounded-lg font-cartoon font-bold text-[10px] cursor-pointer">
+                📁
+                <input type="file" accept="image/*" class="hidden input-up-it" />
+              </label>
+            </div>`
+      }
+    `;
+    card.querySelector('.item-icon-slot').appendChild(ic);
 
-    const actions = document.createElement('div');
-    actions.className = 'grid grid-cols-2 gap-1 w-full';
-
-    const btnAi = document.createElement('button');
-    btnAi.title = `Auto-Generate ${itemObj.name} sesuai latar ${activeDisplayTitle}`;
-    btnAi.className = 'btn-toon toon-yellow py-1 rounded-lg font-cartoon font-bold text-[10px]';
-    btnAi.textContent = '✨ AI';
-    btnAi.onclick = () => autoGenerateSingleItem(itemObj, selectedStudioBgName);
-
-    const fIn = document.createElement('input');
-    fIn.type = 'file';
-    fIn.accept = 'image/*';
-    fIn.className = 'hidden';
-    fIn.onchange = async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async () => {
-        CUSTOM_ASSETS.items[itemObj.id] = reader.result;
-        getLoadedAsset(reader.result);
+    if (!isDetectedCrop) {
+      card.querySelector('.btn-gen-it').onclick = () => autoGenerateSingleItem(it, selectedStudioBgName, false);
+      card.querySelector('.input-up-it').onchange = async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const dataUrl = await fileToResizedDataURL(file, 128, 128, 'image/png', 0.92);
+        CUSTOM_ASSETS.items[it.id] = dataUrl;
+        getLoadedAsset(dataUrl);
         await saveStoredCustomAssets();
         renderAssetStudio();
-        showLobbyToast(`🔒 Ikon "${itemObj.name}" disimpan permanen!`);
+        showLobbyToast(`🔒 Ikon "${it.name}" tersimpan permanen!`);
       };
-      reader.readAsDataURL(file);
-    };
+    }
 
-    const btnUp = document.createElement('button');
-    btnUp.title = 'Upload PNG/SVG';
-    btnUp.className = 'btn-toon toon-pill py-1 rounded-lg font-cartoon font-bold text-[10px]';
-    btnUp.textContent = '📁';
-    btnUp.onclick = () => fIn.click();
-
-    actions.appendChild(btnAi);
-    actions.appendChild(btnUp);
-    card.appendChild(box);
-    card.appendChild(lbl);
-    card.appendChild(actions);
-    card.appendChild(fIn);
     itemsGrid.appendChild(card);
   });
 }
 
-document.getElementById('studioBgSearch').oninput = () => renderAssetStudio();
+// Studio Aset Event Listeners
+document.getElementById('btnSaveStudioApiKey')?.addEventListener('click', () => {
+  const inp = document.getElementById('studioGeminiKeyInput');
+  studioGeminiApiKey = (inp?.value || '').trim();
+  localStorage.setItem('cari_yuk_gemini_key', studioGeminiApiKey);
+  showLobbyToast(studioGeminiApiKey ? '🔑 Gemini API Key tersimpan!' : '🔑 Gemini API Key dikosongkan.');
+});
 
-document.getElementById('btnFilterBgAll').onclick = () => {
+document.getElementById('btnAutoGenCombined')?.addEventListener('click', () => {
+  autoGenerateCombinedBgAndItems(selectedStudioBgName);
+});
+
+document.getElementById('btnBatchGenAll')?.addEventListener('click', () => {
+  batchGenerateAllBackgrounds();
+});
+
+document.getElementById('btnCancelBatchGen')?.addEventListener('click', () => {
+  cancelBatchGeneration = true;
+  const txt = document.getElementById('studioStatusText');
+  if (txt) txt.textContent = '⏹️ Menghentikan proses setelah latar saat ini selesai...';
+});
+
+document.getElementById('btnAutoGenAllBg')?.addEventListener('click', () => {
+  autoGenerateSingleBackground(selectedStudioBgName, false);
+});
+
+document.getElementById('btnAutoGenItems')?.addEventListener('click', () => {
+  autoGenerateAllItems();
+});
+
+document.getElementById('btnFilterBgAll')?.addEventListener('click', () => {
   studioBgFilter = 'all';
   renderAssetStudio();
-};
+});
 
-document.getElementById('btnFilterBgDefault').onclick = () => {
+document.getElementById('btnFilterBgDefault')?.addEventListener('click', () => {
   studioBgFilter = 'default';
   renderAssetStudio();
-};
+});
 
-document.getElementById('btnFilterBgSlots').onclick = () => {
+document.getElementById('btnFilterBgSlots')?.addEventListener('click', () => {
   studioBgFilter = 'slots';
   renderAssetStudio();
-};
+});
 
-document.getElementById('btnStudioFilterBgItems').onclick = () => {
-  studioShowAllItems = false;
+document.getElementById('studioBgSearch')?.addEventListener('input', (e) => {
+  studioBgQuery = e.target.value || '';
   renderAssetStudio();
-};
+});
 
-document.getElementById('btnStudioFilterAllItems').onclick = () => {
-  studioShowAllItems = true;
+document.getElementById('btnStudioFilterBgItems')?.addEventListener('click', () => {
+  studioItemsFilterMode = 'bg';
   renderAssetStudio();
-};
+});
 
-document.getElementById('btnAutoGenCombined').onclick = async () => {
-  if (isGeneratingAsset) return;
-  await autoGenerateCombinedBgAndItems(selectedStudioBgName);
-};
-
-document.getElementById('btnAutoGenAllBg').onclick = async () => {
-  if (isGeneratingAsset) return;
-  await autoGenerateSingleBackground(selectedStudioBgName);
-};
-
-document.getElementById('btnAutoGenItems').onclick = async () => {
-  if (isGeneratingAsset) return;
-  await autoGenerateItemsForBackground(selectedStudioBgName);
-};
-
-// Proteksi Admin sebelum mereset aset permanen
-let adminResetArmed = false;
-let adminResetTimer = null;
-document.getElementById('btnResetCustomAssets').onclick = async () => {
-  const btn = document.getElementById('btnResetCustomAssets');
-  if (!adminResetArmed) {
-    adminResetArmed = true;
-    btn.textContent = '⚠️ Klik Lagi Konfirmasi Admin';
-    btn.classList.add('bg-rose-500', 'text-white');
-    showLobbyToast('🛡️ Tekan sekali lagi dalam 4 detik untuk konfirmasi Reset Admin!', true);
-    clearTimeout(adminResetTimer);
-    adminResetTimer = setTimeout(() => {
-      adminResetArmed = false;
-      btn.textContent = '🛡️ Admin Reset';
-      btn.classList.remove('bg-rose-500', 'text-white');
-    }, 4000);
-    return;
-  }
-
-  adminResetArmed = false;
-  btn.textContent = '🛡️ Admin Reset';
-  btn.classList.remove('bg-rose-500', 'text-white');
-  clearTimeout(adminResetTimer);
-
-  Object.keys(CUSTOM_ASSETS.backgrounds).forEach((k) => (CUSTOM_ASSETS.backgrounds[k] = ''));
-  Object.keys(CUSTOM_ASSETS.items).forEach((k) => (CUSTOM_ASSETS.items[k] = ''));
-  Object.keys(CUSTOM_SLOT_NAMES).forEach((k) => delete CUSTOM_SLOT_NAMES[k]);
-  WORLD_THEMES.forEach((t) => {
-    if (t.isEmptySlot) delete t.displayName;
-  });
-  try {
-    const db = await openAssetDB();
-    const tx = db.transaction(ASSET_STORE_NAME, 'readwrite');
-    tx.objectStore(ASSET_STORE_NAME).delete('permanent_admin_bundle');
-  } catch (e) {}
+document.getElementById('btnStudioFilterAllItems')?.addEventListener('click', () => {
+  studioItemsFilterMode = 'all';
   renderAssetStudio();
-  showLobbyToast('🔄 Reset Admin selesai: aset dikembalikan ke default.');
-};
+});
+
+document.getElementById('btnResetCustomAssets')?.addEventListener('click', async () => {
+  Object.keys(CUSTOM_ASSETS.backgrounds).forEach((k) => delete CUSTOM_ASSETS.backgrounds[k]);
+  Object.keys(CUSTOM_ASSETS.items).forEach((k) => delete CUSTOM_ASSETS.items[k]);
+  Object.keys(CUSTOM_ASSETS.detectedItems).forEach((k) => delete CUSTOM_ASSETS.detectedItems[k]);
+  WORLD_THEMES.forEach((t) => delete t.displayName);
+  await saveStoredCustomAssets();
+  renderAssetStudio();
+  showLobbyToast('🛡️ Admin Reset: Semua aset dikembalikan ke bawaan.');
+});
+
+// Muat aset permanen dari IndexedDB / localStorage saat startup
+loadStoredCustomAssets();
 
 /**
  * ============================================================================
- * INTEGRASI PORTAL GAMEZONE ID (GZI) - POSTMESSAGE SDK BRIDGE
- * Menghubungkan Toko Item GZI, Dompet Digital, Cloud Save & Prestasi Portal
+ * INTEGRASI RESMI PORTAL GAMEZONE ID (GZI) - WALLET, CLOUD SAVE & ACHIEVEMENTS
  * ============================================================================
  */
-const GZI_SHOP_ITEMS = [
-  { id: 'cari_yuk_hint_pack', name: 'Paket 3 Kaca Pembesar', price: 5000, boosterId: 'hintPack', amount: 3 },
-  { id: 'cari_yuk_radar', name: 'Radar Kilat (3 Benda)', price: 7500, boosterId: 'radar', amount: 1 },
-  { id: 'cari_yuk_time_boost', name: 'Jam Pasir (+30 Detik)', price: 5000, boosterId: 'timeBoost', amount: 1 },
-  { id: 'cari_yuk_shield', name: 'Perisai Anti-Salah', price: 6000, boosterId: 'shield', amount: 1 },
-  { id: 'cari_yuk_super_bundle', name: 'Paket Komplit Detektif', price: 15000, boosterId: 'superBundle', amount: 1 }
-];
-
 const gziPortalState = {
-  connected: window.self !== window.top,
+  connected: false,
   user: null,
-  isAdmin: localStorage.getItem('cari_yuk_admin_unlocked') === '1',
   balance: 0,
-  pendingBuyBoosterId: null,
-  unlockedAchievements: new Set()
+  isAdmin: localStorage.getItem('cari_yuk_gzi_admin') === 'true',
+  pendingBuyBoosterId: null
 };
 
 function isGziPortalAdmin() {
-  // Jika dibuka langsung di luar portal (standalone), tetap izinkan akses lokal
-  if (!gziPortalState.connected) return true;
-  if (localStorage.getItem('cari_yuk_admin_unlocked') === '1') return true;
-  if (new URLSearchParams(window.location.search).get('admin') === '1') return true;
-
-  const u = gziPortalState.user || {};
-  const roleStr = String(u.role || u.user_role || u.type || '').toLowerCase();
-  return Boolean(
-    gziPortalState.isAdmin ||
-    roleStr === 'admin' ||
-    roleStr === 'superadmin' ||
-    roleStr === 'moderator' ||
-    u.isAdmin === true ||
-    u.is_admin === true ||
-    u.admin === true
-  );
+  return Boolean(gziPortalState.isAdmin);
 }
 
-// Pintasan Admin: Ketuk Avatar "Detektif Cilik" di pojok kiri atas 5x untuk membuka/mengunci Studio Aset
-let adminTapCount = 0;
-let adminTapTimer = null;
-document.getElementById('lobbyAvatarBox')?.addEventListener('click', () => {
-  adminTapCount++;
-  clearTimeout(adminTapTimer);
-  adminTapTimer = setTimeout(() => { adminTapCount = 0; }, 2000);
-  if (adminTapCount >= 5) {
-    adminTapCount = 0;
-    const nextState = localStorage.getItem('cari_yuk_admin_unlocked') !== '1';
-    if (nextState) {
-      localStorage.setItem('cari_yuk_admin_unlocked', '1');
-      gziPortalState.isAdmin = true;
-      updateGziAdminAccess();
-      switchPortalTab('studio');
-      showLobbyToast('🔓 Mode Admin Studio Aset aktif!');
-    } else {
-      localStorage.removeItem('cari_yuk_admin_unlocked');
-      gziPortalState.isAdmin = false;
-      updateGziAdminAccess();
-      showLobbyToast('🔒 Mode Admin Studio Aset dikunci.');
-    }
-  }
-});
-
-function updateGziAdminAccess() {
+function updateStudioAdminVisibility() {
   const navStudio = document.getElementById('navStudio');
   const navGrid = document.getElementById('portalNavGrid');
   if (!navStudio || !navGrid) return;
 
-  const isAdmin = isGziPortalAdmin();
-  if (isAdmin) {
+  if (isGziPortalAdmin()) {
     navStudio.classList.remove('hidden');
     navGrid.classList.remove('grid-cols-3');
     navGrid.classList.add('grid-cols-4');
@@ -5004,11 +5275,50 @@ function updateGziAdminAccess() {
     navStudio.classList.add('hidden');
     navGrid.classList.remove('grid-cols-4');
     navGrid.classList.add('grid-cols-3');
-    if (!document.getElementById('tabContentStudio')?.classList.contains('hidden')) {
-      switchPortalTab('lobby');
-    }
   }
 }
+
+// Pintasan darurat Admin: ketuk avatar Detektif Cilik 5x untuk membuka Studio Aset jika portal tidak mengirim role
+let _avatarAdminTapCount = 0;
+let _avatarAdminTapTimer = null;
+document.getElementById('lobbyAvatarBox')?.addEventListener('click', () => {
+  _avatarAdminTapCount++;
+  clearTimeout(_avatarAdminTapTimer);
+  _avatarAdminTapTimer = setTimeout(() => {
+    _avatarAdminTapCount = 0;
+  }, 1500);
+
+  if (_avatarAdminTapCount >= 5) {
+    _avatarAdminTapCount = 0;
+    gziPortalState.isAdmin = !gziPortalState.isAdmin;
+    localStorage.setItem('cari_yuk_gzi_admin', String(gziPortalState.isAdmin));
+    updateStudioAdminVisibility();
+    if (gziPortalState.isAdmin) {
+      switchPortalTab('studio');
+      showLobbyToast('🎨 Mode Admin Studio Aset Diaktifkan!');
+    } else {
+      switchPortalTab('lobby');
+      showLobbyToast('🔒 Mode Admin Studio Aset Dinonaktifkan.');
+    }
+  }
+});
+
+// Daftar Item Toko Game untuk Auto-Import ke Panel Admin GameZone ID
+const GZI_SHOP_ITEMS = [
+  { id: 'cari_yuk_hint', boosterId: 'hint', name: 'Kaca Pembesar (+1)', description: 'Menyorot 1 benda tersembunyi di peta.', price: 2000 },
+  { id: 'cari_yuk_hint_pack', boosterId: 'hintPack', name: 'Paket 3 Kaca Pembesar', description: 'Lebih hemat untuk petualangan panjang!', price: 5000 },
+  { id: 'cari_yuk_time_boost', boosterId: 'timeBoost', name: 'Jam Pasir (+30 Detik)', description: 'Menambah 30 detik di Mode VS Waktu.', price: 2500 },
+  { id: 'cari_yuk_radar', boosterId: 'radar', name: 'Radar Kilat (3 Benda)', description: 'Langsung melacak 3 benda sekaligus!', price: 4500 },
+  { id: 'cari_yuk_shield', boosterId: 'shield', name: 'Perisai Anti-Salah', description: 'Melindungi 1x salah ketuk tanpa penalti.', price: 3000 },
+  { id: 'cari_yuk_coin_magnet', boosterId: 'coinMagnet', name: 'Magnet Koin 2x', description: 'Menggandakan hadiah koin saat menang!', price: 3500 },
+  { id: 'cari_yuk_super_bundle', boosterId: 'superBundle', name: 'Paket Komplit Detektif', description: 'Isi 3🔍 + 2⏳ + 1📡 + 1🛡️ siap tempur!', price: 10000 }
+];
+
+// Hubungkan item portal GZI dengan daftar booster lokal
+GZI_SHOP_ITEMS.forEach((gItem) => {
+  const localBooster = SHOP_BOOSTERS.find((b) => b.id === gItem.boosterId);
+  if (localBooster) localBooster.gziShopItem = { ...gItem };
+});
 
 function formatRupiahGzi(amount) {
   return 'Rp ' + Number(amount || 0).toLocaleString('id-ID');
@@ -5026,187 +5336,166 @@ function updateGziWalletUI() {
   }
 }
 
-function applyGziRemoteShopItems(remoteItems) {
-  if (!Array.isArray(remoteItems) || remoteItems.length === 0) return;
-  remoteItems.forEach((remoteItem) => {
-    const def = GZI_SHOP_ITEMS.find((x) => x.id === remoteItem.id);
-    const booster = SHOP_BOOSTERS.find((b) =>
-      def ? b.id === def.boosterId : (remoteItem.id && remoteItem.id.includes(b.id))
-    );
-    if (booster) {
-      booster.gziShopItem = {
-        id: remoteItem.id,
-        name: remoteItem.name || booster.name,
-        price: Number(remoteItem.price || 5000)
-      };
-      if (remoteItem.name) booster.name = remoteItem.name;
-    }
-  });
-  renderShop();
+function registerGziShopCatalog() {
+  if (window.parent && window.parent !== window) {
+    window.parent.postMessage({
+      type: 'GZ_REGISTER_ITEMS',
+      items: GZI_SHOP_ITEMS
+    }, '*');
+  }
 }
 
-function syncGziPortalProgress(latestLevel = null, latestScore = null) {
-  if (!gziPortalState.connected) return;
-  let totalStars = 0;
-  let highestLv = 1;
+function syncGziPortalProgress(explicitLevel, explicitScore) {
+  if (!gziPortalState.connected || !window.parent || window.parent === window) return;
+  let maxLv = 1;
   ['easy', 'medium', 'hard'].forEach((diff) => {
-    const map = profile.starsByDiff[diff] || {};
-    Object.entries(map).forEach(([lv, st]) => {
-      totalStars += Number(st || 0);
-      if (Number(st || 0) > 0 && Number(lv) > highestLv) {
-        highestLv = Number(lv);
+    const map = profile.starsByDiff?.[diff] || {};
+    Object.keys(map).forEach((lvKey) => {
+      if ((map[lvKey] || 0) > 0) {
+        maxLv = Math.max(maxLv, Number(lvKey) + 1);
       }
     });
   });
 
   window.parent.postMessage({
     type: 'GZ_SAVE_PROGRESS',
-    data: {
-      level: latestLevel || highestLv,
-      score: latestScore !== null ? latestScore : totalStars * 100,
+    level: explicitLevel || Math.min(100, maxLv),
+    score: explicitScore !== undefined ? explicitScore : (profile.stats?.totalCoinsEarned || 0),
+    gameData: {
       coins: profile.coins,
       gems: profile.gems,
-      inventory: {
-        hints: profile.hints,
-        timeBoosts: profile.timeBoosts,
-        radars: profile.radars || 0,
-        shields: profile.shields || 0,
-        coinMagnets: profile.coinMagnets || 0
-      },
-      starsByDiff: profile.starsByDiff
+      hints: profile.hints,
+      timeBoosts: profile.timeBoosts,
+      radars: profile.radars || 0,
+      shields: profile.shields || 0,
+      coinMagnets: profile.coinMagnets || 0,
+      avatar: profile.avatar,
+      unlockedAvatars: profile.unlockedAvatars,
+      frame: profile.frame,
+      unlockedFrames: profile.unlockedFrames,
+      starsByDiff: profile.starsByDiff,
+      claimedAchievements: profile.claimedAchievements,
+      stats: profile.stats
     }
   }, '*');
 }
 
-function unlockGziAchievement(id, title, description) {
-  if (!gziPortalState.connected || gziPortalState.unlockedAchievements.has(id)) return;
-  gziPortalState.unlockedAchievements.add(id);
-  window.parent.postMessage({
-    type: 'GZ_UNLOCK_ACHIEVEMENT',
-    achievement: { id, title, description }
-  }, '*');
-}
-
-function registerGziShopCatalog() {
-  GZI_SHOP_ITEMS.forEach((gi) => {
-    const booster = SHOP_BOOSTERS.find((b) => b.id === gi.boosterId);
-    if (booster && !booster.gziShopItem) {
-      booster.gziShopItem = { id: gi.id, name: gi.name, price: gi.price };
-    }
-  });
-
+function unlockGziAchievement(id, name, description) {
   if (window.parent && window.parent !== window) {
     window.parent.postMessage({
-      type: 'GZ_REGISTER_ITEMS',
-      items: GZI_SHOP_ITEMS.map(({ id, name, price }) => ({ id, name, price }))
+      type: 'GZ_UNLOCK_ACHIEVEMENT',
+      achievement: { id, name, description }
     }, '*');
+  }
+}
+
+function applyBoosterRewardById(boosterId) {
+  if (boosterId === 'hint') profile.hints += 1;
+  else if (boosterId === 'hintPack') profile.hints += 3;
+  else if (boosterId === 'timeBoost') profile.timeBoosts += 1;
+  else if (boosterId === 'radar') profile.radars = (profile.radars || 0) + 1;
+  else if (boosterId === 'shield') profile.shields = (profile.shields || 0) + 1;
+  else if (boosterId === 'coinMagnet') profile.coinMagnets = (profile.coinMagnets || 0) + 1;
+  else if (boosterId === 'superBundle') {
+    profile.hints += 3;
+    profile.timeBoosts += 2;
+    profile.radars = (profile.radars || 0) + 1;
+    profile.shields = (profile.shields || 0) + 1;
   }
 }
 
 window.addEventListener('message', (event) => {
   const msg = event.data;
-  if (!msg || typeof msg !== 'object') return;
+  if (!msg || typeof msg !== 'object' || !msg.type) return;
 
-  try {
-    if (msg.type === 'GZ_INIT_DATA') {
-      gziPortalState.connected = true;
-      gziPortalState.user = msg.user || null;
-      const u = msg.user || {};
-      const roleStr = String(msg.role || u.role || u.user_role || u.type || '').toLowerCase();
-      gziPortalState.isAdmin = Boolean(
-        localStorage.getItem('cari_yuk_admin_unlocked') === '1' ||
-        msg.isAdmin === true ||
-        msg.is_admin === true ||
-        roleStr === 'admin' ||
-        roleStr === 'superadmin' ||
-        u.isAdmin === true ||
-        u.is_admin === true ||
-        u.admin === true
-      );
-      if (gziPortalState.isAdmin) {
-        localStorage.setItem('cari_yuk_admin_unlocked', '1');
-      }
-      gziPortalState.balance = msg.user ? Number(msg.user.balance || 0) : 0;
-      updateGziAdminAccess();
-      updateGziWalletUI();
-
-      if (msg.shopItems) {
-        applyGziRemoteShopItems(msg.shopItems);
-      }
-
-      if (msg.savedProgress && typeof msg.savedProgress === 'object') {
-        const sp = msg.savedProgress;
-        if (typeof sp.coins === 'number') profile.coins = Math.max(profile.coins, sp.coins);
-        if (typeof sp.gems === 'number') profile.gems = Math.max(profile.gems, sp.gems);
-        if (sp.inventory) {
-          profile.hints = Math.max(profile.hints, sp.inventory.hints || 0);
-          profile.timeBoosts = Math.max(profile.timeBoosts, sp.inventory.timeBoosts || 0);
-          profile.radars = Math.max(profile.radars || 0, sp.inventory.radars || 0);
-          profile.shields = Math.max(profile.shields || 0, sp.inventory.shields || 0);
-          profile.coinMagnets = Math.max(profile.coinMagnets || 0, sp.inventory.coinMagnets || 0);
-        }
-        if (sp.starsByDiff) {
-          ['easy', 'medium', 'hard'].forEach((d) => {
-            if (sp.starsByDiff[d]) {
-              Object.entries(sp.starsByDiff[d]).forEach(([lv, st]) => {
-                profile.starsByDiff[d][lv] = Math.max(profile.starsByDiff[d][lv] || 0, Number(st || 0));
-              });
-            }
-          });
-        }
-        saveProfile();
-      }
+  if (msg.type === 'GZ_INIT_DATA') {
+    gziPortalState.connected = true;
+    gziPortalState.user = msg.user || null;
+    if (msg.user && typeof msg.user.balance === 'number') {
+      gziPortalState.balance = msg.user.balance;
+    } else if (typeof msg.balance === 'number') {
+      gziPortalState.balance = msg.balance;
     }
 
-    if (msg.type === 'GZ_BALANCE_UPDATE') {
-      gziPortalState.balance = Number(msg.newBalance ?? msg.balance ?? gziPortalState.balance);
-      updateGziWalletUI();
+    const rawRole = String(msg.user?.role || msg.role || '').toLowerCase();
+    const detectedAdmin = Boolean(
+      msg.user?.isAdmin === true ||
+      msg.isAdmin === true ||
+      rawRole === 'admin' ||
+      rawRole === 'superadmin' ||
+      rawRole === 'administrator'
+    );
+    if (detectedAdmin) {
+      gziPortalState.isAdmin = true;
+      localStorage.setItem('cari_yuk_gzi_admin', 'true');
+    }
+    updateStudioAdminVisibility();
+
+    // Update daftar item toko jika Admin Portal GZI mengubah harga/nama item
+    if (Array.isArray(msg.shopItems)) {
+      msg.shopItems.forEach((remoteItem) => {
+        const mapped = GZI_SHOP_ITEMS.find((g) => g.id === remoteItem.id);
+        const booster = mapped ? SHOP_BOOSTERS.find((b) => b.id === mapped.boosterId) : null;
+        if (booster) {
+          booster.gziShopItem = { ...remoteItem };
+          if (remoteItem.name) booster.name = remoteItem.name;
+        }
+      });
     }
 
-    if (msg.type === 'GZ_PURCHASE_SUCCESS') {
-      gziPortalState.balance = Number(msg.newBalance ?? gziPortalState.balance);
+    // Muat Cloud Save dari Portal GZI jika tersedia
+    if (msg.savedProgress && msg.savedProgress.gameData) {
+      const gd = msg.savedProgress.gameData;
+      profile = {
+        ...profile,
+        ...gd,
+        starsByDiff: {
+          easy: { ...(profile.starsByDiff?.easy || {}), ...(gd.starsByDiff?.easy || {}) },
+          medium: { ...(profile.starsByDiff?.medium || {}), ...(gd.starsByDiff?.medium || {}) },
+          hard: { ...(profile.starsByDiff?.hard || {}), ...(gd.starsByDiff?.hard || {}) }
+        },
+        stats: { ...profile.stats, ...(gd.stats || {}) }
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+      } catch (e) {}
+    }
+
+    updateGziWalletUI();
+    updatePortalUI();
+  } else if (msg.type === 'GZ_BALANCE_UPDATE') {
+    if (typeof msg.newBalance === 'number') {
+      gziPortalState.balance = msg.newBalance;
       updateGziWalletUI();
-
-      const purchasedId = msg.item?.id || gziPortalState.pendingBuyBoosterId;
-      const matchedDef = GZI_SHOP_ITEMS.find((x) => x.id === purchasedId || x.boosterId === purchasedId);
-      const boosterId = matchedDef ? matchedDef.boosterId : gziPortalState.pendingBuyBoosterId;
-      gziPortalState.pendingBuyBoosterId = null;
-
-      if (boosterId === 'hintPack') profile.hints += 3;
-      else if (boosterId === 'hint') profile.hints += 1;
-      else if (boosterId === 'timeBoost') profile.timeBoosts += 1;
-      else if (boosterId === 'radar') profile.radars = (profile.radars || 0) + 1;
-      else if (boosterId === 'shield') profile.shields = (profile.shields || 0) + 1;
-      else if (boosterId === 'superBundle') {
-        profile.hints += 3;
-        profile.timeBoosts += 2;
-        profile.radars = (profile.radars || 0) + 1;
-        profile.shields = (profile.shields || 0) + 1;
-      }
-
+    }
+  } else if (msg.type === 'GZ_PURCHASE_SUCCESS') {
+    if (typeof msg.newBalance === 'number') {
+      gziPortalState.balance = msg.newBalance;
+      updateGziWalletUI();
+    }
+    const matched = GZI_SHOP_ITEMS.find((g) => g.id === msg.itemId);
+    const targetBoosterId = matched ? matched.boosterId : gziPortalState.pendingBuyBoosterId;
+    if (targetBoosterId) {
+      applyBoosterRewardById(targetBoosterId);
       profile.stats.weeklyShopBuys = (profile.stats.weeklyShopBuys || 0) + 1;
+      gziPortalState.pendingBuyBoosterId = null;
       sfx.playFound(2);
       saveProfile();
-      showLobbyToast(`✅ Pembelian "${msg.item?.name || 'Item'}" via Dompet GZI berhasil!`);
+      showLobbyToast('🎉 Pembelian via Dompet GameZone ID berhasil!');
     }
-
-    if (msg.type === 'GZ_PURCHASE_FAILED') {
-      gziPortalState.pendingBuyBoosterId = null;
-      sfx.playWrong();
-      showLobbyToast(`❌ ${msg.reason || 'Saldo Dompet GZI tidak cukup!'}`, true);
-    }
-  } catch (err) {
-    // Abaikan pesan postMessage eksternal yang tidak relevan
+  } else if (msg.type === 'GZ_PURCHASE_FAILED') {
+    gziPortalState.pendingBuyBoosterId = null;
+    sfx.playWrong();
+    showLobbyToast(`❌ Transaksi gagal: ${msg.reason || 'Saldo tidak mencukupi'}`, true);
   }
 });
 
-// Daftarkan katalog item toko & cek hak akses Admin GZI
+// Daftarkan katalog item toko segera saat game dibuka & saat window selesai dimuat
 registerGziShopCatalog();
-updateGziAdminAccess();
-updateGziWalletUI();
+updateStudioAdminVisibility();
 window.addEventListener('load', () => {
   registerGziShopCatalog();
-  updateGziAdminAccess();
+  updateStudioAdminVisibility();
 });
 </script>
 </body>
